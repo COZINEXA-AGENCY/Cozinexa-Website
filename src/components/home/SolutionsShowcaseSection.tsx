@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ChevronLeft,
@@ -33,8 +33,70 @@ const ICON_MAP = {
   sparkles: Sparkles,
 };
 
+function clamp01(value: number): number {
+  return Math.min(1, Math.max(0, value));
+}
+
 export function SolutionsShowcaseSection() {
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const bentoRef = useRef<HTMLDivElement | null>(null);
+  const [scrollProgress, setScrollProgress] = useState(1);
+  const [isDesktopMotion, setIsDesktopMotion] = useState(false);
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const updateLayoutMode = () => {
+      const desktop = window.innerWidth >= 1024 && !reducedMotion.matches;
+      setIsDesktopMotion(desktop);
+      if (!desktop) {
+        setScrollProgress(1);
+      }
+    };
+
+    const computeScrollProgress = () => {
+      if (window.innerWidth < 1024 || reducedMotion.matches) {
+        setScrollProgress(1);
+        return;
+      }
+      const el = bentoRef.current;
+      if (!el) return;
+
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // 0 when section top enters near bottom of viewport (95%), 1 when it settles at ~28% from top
+      const startY = vh * 0.95;
+      const endY = vh * 0.28;
+      const raw = (startY - rect.top) / (startY - endY);
+      setScrollProgress(clamp01(raw));
+    };
+
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        computeScrollProgress();
+      });
+    };
+
+    const onResize = () => {
+      updateLayoutMode();
+      computeScrollProgress();
+    };
+
+    updateLayoutMode();
+    computeScrollProgress();
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   const scrollCards = (dir: "left" | "right") => {
     if (!scrollRef.current) return;
@@ -48,9 +110,43 @@ export function SolutionsShowcaseSection() {
   const centerBento = BENTO_SOLUTIONS.filter((b) => b.colGroup === "center");
   const rightBento = BENTO_SOLUTIONS.filter((b) => b.colGroup === "right");
 
+  // Smooth cubic ease-out for 3D scroll unfold
+  const eased = 1 - Math.pow(1 - scrollProgress, 3);
+  const inv = isDesktopMotion ? 1 - eased : 0;
+
+  const headingStyle: React.CSSProperties = isDesktopMotion
+    ? {
+        transform: `translate3d(0, ${-18 * inv}px, 0) scale(${0.95 + 0.05 * eased})`,
+        opacity: 0.45 + 0.55 * eased,
+      }
+    : {};
+
+  const leftCardStyle = (index: number): React.CSSProperties =>
+    isDesktopMotion
+      ? {
+          transform: `perspective(1200px) translate3d(${(-38 - index * 10) * inv}px, ${(56 + index * 24) * inv}px, 0) rotateY(${20 * inv}deg) rotateZ(${(-6 - index * 2) * inv}deg) scale(${1 - 0.1 * inv})`,
+          opacity: 0.4 + 0.6 * eased,
+        }
+      : {};
+
+  const centerCardStyle: React.CSSProperties = isDesktopMotion
+    ? {
+        transform: `perspective(1200px) translate3d(0, ${40 * inv}px, 0) rotateY(${-54 * inv}deg) scale(${1 - 0.08 * inv})`,
+        opacity: 0.5 + 0.5 * eased,
+      }
+    : {};
+
+  const rightCardStyle = (index: number): React.CSSProperties =>
+    isDesktopMotion
+      ? {
+          transform: `perspective(1200px) translate3d(${(38 + index * 10) * inv}px, ${(56 + index * 24) * inv}px, 0) rotateY(${-20 * inv}deg) rotateZ(${(6 + index * 2) * inv}deg) scale(${1 - 0.1 * inv})`,
+          opacity: 0.4 + 0.6 * eased,
+        }
+      : {};
+
   return (
     <section className="radius-shape-top bg-white pt-14 pb-20 sm:pt-16">
-      {/* 2A: Trusted Logo Carousel */}
+      {/* 2A: Live Platforms Marquee */}
       <div className="container-1290 pb-14">
         <h3 className="text-center font-heading text-[24px] font-bold text-[#111111] sm:text-[30px]">
           Live Platforms &amp; Digital Ecosystems Built by CoziNexa
@@ -127,7 +223,7 @@ export function SolutionsShowcaseSection() {
                   href="/contact#quote-form"
                   className="group grid w-[268px] shrink-0 snap-start grid-rows-[176px_1fr] gap-3.5 rounded-[14px] border border-[#1d70e8]/12 bg-white p-3 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#146ef5]/35 hover:shadow-[0_20px_42px_rgba(20,110,245,0.12)] sm:w-[286px]"
                 >
-                  {/* Rich Mini-UI Visual Header (Zero Skeleton Bars) */}
+                  {/* Rich Mini-UI Visual Header */}
                   <div
                     className="relative flex flex-col justify-between overflow-hidden rounded-[10px] p-4 text-white"
                     style={{
@@ -170,85 +266,103 @@ export function SolutionsShowcaseSection() {
         </div>
       </div>
 
-      {/* 2C: Expert Solutions Asymmetric Bento Grid */}
-      <div className="container-1290 pt-20 pb-6">
-        <h2 className="text-center font-heading text-[33px] leading-[1.2] font-bold text-[#111111] sm:text-[40px] lg:text-[44px]">
-          Expert Solutions We Offer
-        </h2>
+      {/* 2C: Expert Solutions Asymmetric Bento Grid with Scroll-Linked 3D Perspective Motion */}
+      <div ref={bentoRef} className="container-1290 overflow-x-clip pt-20 pb-6">
+        <div
+          style={headingStyle}
+          className="text-center transition-opacity duration-150 will-change-transform"
+        >
+          <span className="inline-flex items-center rounded-full border border-[#031be1]/12 bg-[#f7f8fe] px-4 py-1 font-heading text-[12px] font-extrabold tracking-widest text-[#146ef5] uppercase">
+            What We Do
+          </span>
+          <h2 className="mt-3 font-heading text-[33px] leading-[1.2] font-bold text-[#111111] sm:text-[40px] lg:text-[44px]">
+            Expert Solutions We Offer
+          </h2>
+        </div>
 
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {/* Left Column (2 stacked) */}
           <div className="flex flex-col gap-6">
-            {leftBento.map((card) => {
+            {leftBento.map((card, idx) => {
               const Icon = ICON_MAP[card.iconName];
               return (
                 <div
                   key={card.id}
-                  style={{ backgroundColor: card.bg }}
-                  className={`${card.heightClass} group relative flex flex-col items-center justify-between overflow-hidden rounded-[14px] border border-[#031be1]/10 px-8 pt-8 pb-8 text-center transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_rgba(17,24,39,0.1)]`}
+                  style={leftCardStyle(idx)}
+                  className="will-change-transform"
                 >
-                  <div className="flex w-full items-center justify-between">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/75 text-[#111111] shadow-sm transition-transform duration-300 group-hover:scale-105">
-                      <Icon className="h-7 w-7" />
+                  <div
+                    style={{ backgroundColor: card.bg }}
+                    className={`${card.heightClass} group relative flex flex-col items-center justify-between overflow-hidden rounded-[14px] border border-[#031be1]/10 px-8 pt-8 pb-8 text-center transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_rgba(17,24,39,0.1)]`}
+                  >
+                    <div className="flex w-full items-center justify-between">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/75 text-[#111111] shadow-sm transition-transform duration-300 group-hover:scale-105">
+                        <Icon className="h-7 w-7" />
+                      </div>
+                      <BentoMiniWidget type={card.iconName} />
                     </div>
-                    <BentoMiniWidget type={card.iconName} />
-                  </div>
-                  <div className="mt-6">
-                    <h3 className="font-heading text-[24px] leading-snug font-bold text-[#111111]">
-                      {card.title}
-                    </h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-[#111111]/75">
-                      {card.subtitle}
-                    </p>
+                    <div className="mt-6">
+                      <h3 className="font-heading text-[24px] leading-snug font-bold text-[#111111]">
+                        {card.title}
+                      </h3>
+                      <p className="mt-2 text-[15px] leading-relaxed text-[#111111]/75">
+                        {card.subtitle}
+                      </p>
+                    </div>
                   </div>
                 </div>
               );
             })}
           </div>
 
-          {/* Center Column (1 tall card) */}
+          {/* Center Column (1 tall card with 3D perspective unfold) */}
           <div className="flex flex-col md:col-span-2 lg:col-span-1">
             {centerBento.map((card) => {
               const Icon = ICON_MAP[card.iconName];
               return (
                 <div
                   key={card.id}
-                  style={{ backgroundColor: card.bg }}
-                  className={`${card.heightClass} group relative flex flex-1 flex-col items-center justify-between overflow-hidden rounded-[14px] border border-[#031be1]/10 px-8 pt-10 pb-10 text-center transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_rgba(17,24,39,0.1)]`}
+                  style={centerCardStyle}
+                  className="flex flex-1 flex-col will-change-transform"
                 >
-                  <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-white/75 text-[#111111] shadow-sm transition-transform duration-300 group-hover:scale-105">
-                    <Icon className="h-10 w-10" />
-                  </div>
+                  <div
+                    style={{ backgroundColor: card.bg }}
+                    className={`${card.heightClass} group relative flex flex-1 flex-col items-center justify-between overflow-hidden rounded-[14px] border border-[#031be1]/10 px-8 pt-10 pb-10 text-center transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_rgba(17,24,39,0.1)]`}
+                  >
+                    <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-white/75 text-[#111111] shadow-sm transition-transform duration-300 group-hover:scale-105">
+                      <Icon className="h-10 w-10" />
+                    </div>
 
-                  {/* Center visual mini-widget */}
-                  <div className="my-6 w-full max-w-[275px] rounded-2xl border border-black/10 bg-white/85 p-4 text-left shadow-sm backdrop-blur-sm">
-                    <div className="flex items-center justify-between text-[12px] font-bold text-[#111111]">
-                      <span>Live Platform Stack</span>
-                      <span className="rounded-full bg-[#111111] px-2.5 py-0.5 text-[10px] text-[#28f67a]">
-                        99.9% Uptime
-                      </span>
-                    </div>
-                    <div className="mt-3 space-y-2">
-                      <div className="h-2.5 w-full rounded-full bg-black/10">
-                        <div className="h-2.5 w-4/5 rounded-full bg-[#146ef5]" />
+                    {/* Center visual mini-widget */}
+                    <div className="my-6 w-full max-w-[275px] rounded-2xl border border-black/10 bg-white/85 p-4 text-left shadow-sm backdrop-blur-sm">
+                      <div className="flex items-center justify-between text-[12px] font-bold text-[#111111]">
+                        <span>Live Platform Stack</span>
+                        <span className="rounded-full bg-[#111111] px-2.5 py-0.5 text-[10px] text-[#28f67a]">
+                          99.9% Uptime
+                        </span>
                       </div>
-                      <div className="h-2.5 w-full rounded-full bg-black/10">
-                        <div className="h-2.5 w-3/5 rounded-full bg-[#0d9488]" />
+                      <div className="mt-3 space-y-2">
+                        <div className="h-2.5 w-full rounded-full bg-black/10">
+                          <div className="h-2.5 w-4/5 rounded-full bg-[#146ef5]" />
+                        </div>
+                        <div className="h-2.5 w-full rounded-full bg-black/10">
+                          <div className="h-2.5 w-3/5 rounded-full bg-[#0d9488]" />
+                        </div>
+                      </div>
+                      <div className="mt-3 flex items-center justify-between text-[11px] font-semibold text-[#4b5563]">
+                        <span>Next.js • Supabase</span>
+                        <span className="text-[#146ef5]">Auto-Scaled</span>
                       </div>
                     </div>
-                    <div className="mt-3 flex items-center justify-between text-[11px] font-semibold text-[#4b5563]">
-                      <span>Next.js • Supabase</span>
-                      <span className="text-[#146ef5]">Auto-Scaled</span>
-                    </div>
-                  </div>
 
-                  <div>
-                    <h3 className="font-heading text-[26px] leading-snug font-bold text-[#111111]">
-                      {card.title}
-                    </h3>
-                    <p className="mt-2.5 text-[15px] leading-relaxed text-[#111111]/80">
-                      {card.subtitle}
-                    </p>
+                    <div>
+                      <h3 className="font-heading text-[26px] leading-snug font-bold text-[#111111]">
+                        {card.title}
+                      </h3>
+                      <p className="mt-2.5 text-[15px] leading-relaxed text-[#111111]/80">
+                        {card.subtitle}
+                      </p>
+                    </div>
                   </div>
                 </div>
               );
@@ -257,27 +371,32 @@ export function SolutionsShowcaseSection() {
 
           {/* Right Column (2 stacked) */}
           <div className="flex flex-col gap-6 md:col-span-2 md:grid md:grid-cols-2 lg:col-span-1 lg:flex">
-            {rightBento.map((card) => {
+            {rightBento.map((card, idx) => {
               const Icon = ICON_MAP[card.iconName];
               return (
                 <div
                   key={card.id}
-                  style={{ backgroundColor: card.bg }}
-                  className={`${card.heightClass} group relative flex flex-col items-center justify-between overflow-hidden rounded-[14px] border border-[#031be1]/10 px-8 pt-8 pb-8 text-center transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_rgba(17,24,39,0.1)]`}
+                  style={rightCardStyle(idx)}
+                  className="will-change-transform"
                 >
-                  <div className="flex w-full items-center justify-between">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/75 text-[#111111] shadow-sm transition-transform duration-300 group-hover:scale-105">
-                      <Icon className="h-7 w-7" />
+                  <div
+                    style={{ backgroundColor: card.bg }}
+                    className={`${card.heightClass} group relative flex flex-col items-center justify-between overflow-hidden rounded-[14px] border border-[#031be1]/10 px-8 pt-8 pb-8 text-center transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_rgba(17,24,39,0.1)]`}
+                  >
+                    <div className="flex w-full items-center justify-between">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/75 text-[#111111] shadow-sm transition-transform duration-300 group-hover:scale-105">
+                        <Icon className="h-7 w-7" />
+                      </div>
+                      <BentoMiniWidget type={card.iconName} />
                     </div>
-                    <BentoMiniWidget type={card.iconName} />
-                  </div>
-                  <div className="mt-6">
-                    <h3 className="font-heading text-[24px] leading-snug font-bold text-[#111111]">
-                      {card.title}
-                    </h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-[#111111]/75">
-                      {card.subtitle}
-                    </p>
+                    <div className="mt-6">
+                      <h3 className="font-heading text-[24px] leading-snug font-bold text-[#111111]">
+                        {card.title}
+                      </h3>
+                      <p className="mt-2 text-[15px] leading-relaxed text-[#111111]/75">
+                        {card.subtitle}
+                      </p>
+                    </div>
                   </div>
                 </div>
               );
@@ -335,9 +454,9 @@ function PrebuiltMiniVisual({ id }: { id: string }) {
     "agency-web": { top: "Next.js + SEO Ready", badge: "99 Speed", sub: "WhatsApp Lead Sync" },
     "rental-portal": { top: "3 BHK • Gandhinagar", badge: "Verified", sub: "Multi-Filter Search" },
     "career-portal": { top: "Student & Org Portals", badge: "Live Roles", sub: "Skill-First Match" },
+    "booking-ecosystem": { top: "Live Seat Availability", badge: "WhatsApp", sub: "Student & Owner SaaS" },
+    "community-platform": { top: "5 Gujarat Cities", badge: "Verified", sub: "Trust-First Matching" },
     "ecommerce-store": { top: "Smart Cart & Checkout", badge: "UPI Paid ✓", sub: "Instant Receipts" },
-    "crm-suite": { top: "Pipeline • 24 Active", badge: "+89% ROI", sub: "Auto Invoicing" },
-    "booking-app": { top: "Today • 10:30 AM Slot", badge: "Confirmed", sub: "Android & iOS" },
   };
   const data = presets[id] ?? { top: "Custom Build", badge: "Live Ready", sub: "Tailored UI" };
 
