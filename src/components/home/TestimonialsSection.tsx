@@ -68,19 +68,31 @@ export function TestimonialsSection() {
                   href={item.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative block h-[200px] w-full overflow-hidden bg-slate-900"
+                  className="group relative block overflow-hidden p-3"
+                  style={{
+                    background: `radial-gradient(circle at 80% 15%, ${item.accentColor}55, transparent 60%), linear-gradient(155deg, #0b1021 0%, #111827 100%)`,
+                  }}
                 >
-                  <img
-                    src={item.screenshot}
-                    alt={`${item.platformName} live screenshot`}
-                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <span
-                    className="absolute top-3.5 left-3.5 rounded-full px-3 py-1 text-[11px] font-bold text-white shadow"
-                    style={{ backgroundColor: item.accentColor }}
-                  >
-                    Live Platform
-                  </span>
+                  <div className="overflow-hidden rounded-xl border border-white/15 bg-[#090d1a] shadow-lg">
+                    <div className="flex items-center justify-between border-b border-white/10 bg-white/5 px-3 py-1.5">
+                      <div className="flex items-center gap-1.5">
+                        <span className="h-2 w-2 rounded-full bg-rose-400/90" />
+                        <span className="h-2 w-2 rounded-full bg-amber-400/90" />
+                        <span className="h-2 w-2 rounded-full bg-emerald-400/90" />
+                      </div>
+                      <span
+                        className="rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white"
+                        style={{ backgroundColor: item.accentColor }}
+                      >
+                        Live Platform
+                      </span>
+                    </div>
+                    <img
+                      src={item.screenshot}
+                      alt={`${item.platformName} live screenshot`}
+                      className="block h-auto w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
                 </a>
 
                 <div className="p-6 sm:p-7">

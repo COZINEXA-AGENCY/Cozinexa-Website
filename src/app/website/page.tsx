@@ -110,36 +110,37 @@ export default function WebsiteLandingPage() {
           </div>
         </div>
 
-        {/* Asymmetric Bento Project Showcase */}
+        {/* 2x2 Project Showcase */}
         <div className="container-1290 mt-24">
           <h2 className="font-heading text-[32px] font-bold text-[#111111] sm:text-[42px]">
             Recent Web Builds
           </h2>
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {featuredBento.map((project, i) => {
-              const isWide = i === 0 || i === 3;
-              return (
-                <div
-                  key={project.id}
-                  className={`group relative h-[360px] overflow-hidden rounded-[24px] bg-black shadow-lg sm:h-[440px] ${
-                    isWide ? "lg:col-span-8" : "lg:col-span-4"
-                  }`}
-                >
-                  <ProjectPreviewGraphic project={project} />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/80 to-transparent p-7 text-white">
-                    <span className="rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase">
-                      {project.badgeText ?? project.category}
-                    </span>
-                    <h3 className="mt-2.5 font-heading text-[24px] font-bold">
-                      {project.title}
-                    </h3>
-                    <p className="mt-1 text-[14px] text-white/80 line-clamp-2">
-                      {project.description}
-                    </p>
-                  </div>
+          <div className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-2">
+            {featuredBento.map((project) => (
+              <a
+                key={project.id}
+                href={project.liveUrl ?? "/project-grid"}
+                target={project.liveUrl ? "_blank" : undefined}
+                rel={project.liveUrl ? "noopener noreferrer" : undefined}
+                className="group flex flex-col overflow-hidden rounded-[24px] border border-slate-200 bg-[#0b1021] text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-[#146ef5]/50"
+              >
+                <ProjectPreviewGraphic project={project} />
+                <div className="p-6 sm:p-7">
+                  <span
+                    className="inline-block rounded-full px-3 py-1 text-[11px] font-bold uppercase"
+                    style={{ backgroundColor: project.accentColor }}
+                  >
+                    {project.badgeText ?? project.category}
+                  </span>
+                  <h3 className="mt-3 font-heading text-[22px] font-bold">
+                    {project.title}
+                  </h3>
+                  <p className="mt-1.5 text-[14px] leading-relaxed text-white/75 line-clamp-2">
+                    {project.description}
+                  </p>
                 </div>
-              );
-            })}
+              </a>
+            ))}
           </div>
         </div>
       </section>

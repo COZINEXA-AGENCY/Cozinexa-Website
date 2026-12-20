@@ -222,7 +222,7 @@ export function HeroSection() {
                   <img
                     src={current.screenshot}
                     alt={`${current.name} live platform preview`}
-                    className="h-36 w-full object-cover object-top transition-transform duration-500 hover:scale-105 sm:h-40"
+                    className="block h-auto w-full object-contain transition-transform duration-500 hover:scale-[1.02]"
                   />
                 </a>
 

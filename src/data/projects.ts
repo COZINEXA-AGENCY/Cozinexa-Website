@@ -70,28 +70,6 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     isLiveProject: true,
     image: "/images/projects/garbamitra.png",
   },
-  {
-    id: "custom-crm-blueprint",
-    title: "CoziNexa CRM — Lead Pipeline & Billing Suite",
-    category: "Custom Software",
-    shortTag: "Service Blueprint",
-    description:
-      "Tailored internal lead pipeline, automated GST/USD invoicing, role-based team permissions, and WhatsApp follow-up triggers built for service agencies and growing B2B teams.",
-    techStack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma"],
-    accentColor: "#6C00FF",
-    badgeText: "Service Blueprint",
-  },
-  {
-    id: "d2c-ecommerce-blueprint",
-    title: "D2C Storefront — High-Speed Commerce Engine",
-    category: "E-Commerce",
-    shortTag: "Service Blueprint",
-    description:
-      "Conversion-optimized online store architecture featuring instant slide-out cart, UPI/Razorpay/Stripe checkout, coupon workflows, and sub-second mobile page loads.",
-    techStack: ["Next.js", "Shopify / Stripe", "Razorpay", "Tailwind CSS"],
-    accentColor: "#146EF5",
-    badgeText: "Service Blueprint",
-  },
 ];
 
 export interface WorkAccordionItem {

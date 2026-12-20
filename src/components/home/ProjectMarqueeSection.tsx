@@ -22,7 +22,7 @@ export function ProjectMarqueeSection() {
           Explore Our Latest Projects
         </h2>
         <p className="mx-auto mt-3 max-w-[600px] text-[17px] leading-relaxed text-[#657288]">
-          Live client launches alongside CoziNexa solution blueprints engineered for speed and conversion.
+          Live production platforms engineered by CoziNexa for speed, clarity, and real-world growth.
         </p>
       </div>
 
@@ -31,33 +31,47 @@ export function ProjectMarqueeSection() {
         <div className="animate-marquee-left flex w-max">
           {sliderProjects.map((project, idx) => {
             const cardInner = (
-              <div className="group relative mx-2.5 h-[320px] w-[320px] shrink-0 overflow-hidden rounded-[28px] border border-white/10 bg-black shadow-lg transition-all duration-300 hover:border-[#146ef5]/60 hover:shadow-[0_22px_50px_rgba(20,110,245,0.25)] sm:h-[380px] sm:w-[480px] sm:rounded-[32px]">
-                <div className="h-full w-full transition-transform duration-700 group-hover:scale-105">
+              <div className="group mx-3 flex w-[330px] shrink-0 flex-col overflow-hidden rounded-[26px] border border-slate-200/80 bg-[#0b1021] shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-[#146ef5]/60 hover:shadow-[0_22px_50px_rgba(20,110,245,0.22)] sm:w-[460px] sm:rounded-[28px]">
+                {/* Top Full Uncropped Browser Screenshot Frame */}
+                <div className="w-full shrink-0">
                   <ProjectPreviewGraphic project={project} />
                 </div>
 
-                {/* Bottom Overlay + Hover Description Reveal */}
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/90 to-transparent p-6 text-left text-white transition-all duration-500">
-                  <div className="flex items-center justify-between gap-3">
-                    <span
-                      className="rounded-full px-3 py-0.5 text-[11px] font-bold uppercase"
-                      style={{ backgroundColor: project.accentColor }}
-                    >
-                      {project.badgeText ?? project.category}
-                    </span>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11px] font-bold opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:opacity-100">
-                      <span>{project.liveUrl ? "Live Visit" : "Explore"}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </span>
+                {/* Clean Bottom Info Area (Zero Text Over Image) */}
+                <div className="flex flex-1 flex-col justify-between p-5 text-left text-white sm:p-6">
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span
+                        className="rounded-full px-3 py-0.5 text-[11px] font-bold uppercase"
+                        style={{ backgroundColor: project.accentColor }}
+                      >
+                        {project.badgeText ?? project.category}
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-bold text-white transition-colors group-hover:border-[#28f67a]/50 group-hover:bg-[#28f67a] group-hover:text-[#111111]">
+                        <span>{project.liveUrl ? "Live Visit" : "Explore"}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+
+                    <h3 className="mt-3 font-heading text-[20px] leading-snug font-bold text-white sm:text-[22px]">
+                      {project.title}
+                    </h3>
+
+                    <p className="mt-2 line-clamp-2 text-[13.5px] leading-relaxed text-white/75">
+                      {project.description}
+                    </p>
                   </div>
 
-                  <h3 className="mt-2.5 font-heading text-[22px] leading-snug font-bold text-white sm:text-[26px]">
-                    {project.title}
-                  </h3>
-
-                  <p className="mt-0 max-h-0 overflow-hidden text-[14px] leading-relaxed text-white/80 opacity-0 transition-all duration-500 group-hover:mt-2 group-hover:max-h-24 group-hover:opacity-100">
-                    {project.description}
-                  </p>
+                  <div className="mt-4 flex flex-wrap gap-1.5 border-t border-white/10 pt-3">
+                    {project.techStack.slice(0, 4).map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-md bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-white/85"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             );

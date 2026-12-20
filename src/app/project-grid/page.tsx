@@ -9,13 +9,10 @@ import { SwapButton } from "@/components/ui/SwapButton";
 
 const CATEGORIES = [
   "All",
-  "Live Projects",
   "PropTech Platform",
   "Career-Tech SaaS",
   "EdTech & SaaS",
   "Community Platform",
-  "Custom Software",
-  "E-Commerce",
 ];
 
 export default function ProjectGridPage() {
@@ -60,7 +57,7 @@ export default function ProjectGridPage() {
             </span>
           </h1>
           <p className="mx-auto mt-5 max-w-[640px] text-[17px] text-[#696969]">
-            Live production platforms—GharDilaDo, SHADENZA, Lib24, and GarbaMitra—alongside CoziNexa service blueprints ready to tailor for your business.
+            Live production platforms engineered by CoziNexa — GharDilaDo, SHADENZA, Lib24, and GarbaMitra.
           </p>
 
           {/* Filter Pills */}
@@ -83,36 +80,17 @@ export default function ProjectGridPage() {
         </div>
       </section>
 
-      {/* 3-Column Portfolio Grid */}
+      {/* 2-Column Symmetrical Portfolio Grid for the 4 Live Projects */}
       <section className="py-12 pb-24">
         <div className="container-1290">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
             {filtered.map((project) => (
               <article
                 key={project.id}
                 className="group relative flex flex-col overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:border-[#146ef5]/40 hover:shadow-[0_22px_48px_rgba(20,110,245,0.12)]"
               >
-                <div className="relative h-[240px] w-full overflow-hidden bg-black">
-                  <div className="h-full w-full transition-transform duration-700 group-hover:scale-105">
-                    <ProjectPreviewGraphic project={project} />
-                  </div>
-                  <span
-                    className="absolute top-4 left-4 rounded-full px-3 py-1 text-[11px] font-bold text-white shadow"
-                    style={{ backgroundColor: project.accentColor }}
-                  >
-                    {project.badgeText ?? project.category}
-                  </span>
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="absolute right-4 bottom-4 inline-flex items-center gap-1 rounded-full border border-white/25 bg-black/65 px-3 py-1 text-[11px] font-bold text-white opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100"
-                    >
-                      <span>Live Visit</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  )}
+                <div className="relative w-full overflow-hidden bg-[#0b1021]">
+                  <ProjectPreviewGraphic project={project} />
                 </div>
 
                 <div className="flex flex-1 flex-col justify-between p-6">
