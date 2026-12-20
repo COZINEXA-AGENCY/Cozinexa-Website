@@ -38,7 +38,7 @@ export function AboutAgencySection() {
             </h2>
 
             <p className="mt-5 text-[16px] leading-[1.85] text-[#696969]">
-              At CoziNexa, we combine clean engineering, modern design, and conversion strategy to ship websites, mobile apps, and custom marketplaces like SHADENZA and GharDilaDo. Based in Jaipur and open 24 hours, our team works closely with founders to turn ideas into dependable digital products.
+              At CoziNexa, we combine clean engineering, modern design, and conversion strategy to ship websites, mobile apps, and live marketplaces like GharDilaDo, SHADENZA, Lib24, and GarbaMitra. Based in Jaipur, our team works closely with founders to turn ideas into dependable digital products.
             </p>
 
             {/* 2-Column 6-Item Checkmark Grid */}

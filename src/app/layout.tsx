@@ -5,6 +5,7 @@ import { BubbleMenu } from "@/components/layout/BubbleMenu";
 import { FloatingWidgets } from "@/components/layout/FloatingWidgets";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_CONFIG.url),
   title: {
     default: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline} | Web, App & Custom Software Agency`,
     template: `%s | ${SITE_CONFIG.name}`,
@@ -21,8 +22,47 @@ export const metadata: Metadata = {
     "App Development India",
     "Custom Software Development",
     "Next.js Agency",
-    "SaaS & CRM Development",
+    "SaaS & Marketplace Development",
   ],
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: SITE_CONFIG.url,
+    siteName: SITE_CONFIG.name,
+    title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline} | Web, App & Custom Software Agency`,
+    description: SITE_CONFIG.description,
+    images: [
+      {
+        url: "/images/projects/ghardilado.png",
+        width: 1200,
+        height: 630,
+        alt: `${SITE_CONFIG.name} — Digital Engineering & Web Development Agency`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
+    description: SITE_CONFIG.description,
+    images: ["/images/projects/ghardilado.png"],
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: SITE_CONFIG.name,
+  description: SITE_CONFIG.description,
+  url: SITE_CONFIG.url,
+  telephone: SITE_CONFIG.phoneDisplay,
+  email: SITE_CONFIG.email,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Jaipur",
+    addressRegion: "Rajasthan",
+    addressCountry: "IN",
+  },
+  sameAs: [SITE_CONFIG.instagramUrl],
 };
 
 export default function RootLayout({
@@ -38,6 +78,10 @@ export default function RootLayout({
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Syne:wght@700;800&display=swap"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body className="min-h-screen bg-white text-[#696969] antialiased">

@@ -1,54 +1,54 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowRight, Layers, Sparkles, ShieldCheck, Zap, Code2, Smartphone } from "lucide-react";
+import { ArrowRight, Layers, Sparkles, ShieldCheck, BookOpen, PartyPopper, Code2 } from "lucide-react";
 
 const AGENCY_STACK_CARDS = [
   {
     id: 1,
-    tag: "Live Platform",
-    title: "SHADENZA Career SaaS",
-    subtitle: "Next.js App Router • Dual Student & Org Portals",
-    bg: "linear-gradient(135deg, #0f172a 0%, #2563eb 100%)",
-    icon: Layers,
-  },
-  {
-    id: 2,
-    tag: "Live Marketplace",
-    title: "GharDilaDo PropTech",
-    subtitle: "React + Supabase + Cloudinary Rental Search",
+    tag: "Live PropTech",
+    title: "GharDilaDo Marketplace",
+    subtitle: "Gandhinagar Rental Discovery • Owners, Tenants & Consultants",
     bg: "linear-gradient(135deg, #064e3b 0%, #0d9488 100%)",
     icon: ShieldCheck,
   },
   {
+    id: 2,
+    tag: "Live Career-Tech",
+    title: "SHADENZA SaaS",
+    subtitle: "Next.js App Router • Dual Student & Organization Portals",
+    bg: "linear-gradient(135deg, #0f172a 0%, #2563eb 100%)",
+    icon: Layers,
+  },
+  {
     id: 3,
+    tag: "Live Booking SaaS",
+    title: "Lib24 Study Spaces",
+    subtitle: "Jaipur Library Discovery • Live Seats & WhatsApp Booking",
+    bg: "linear-gradient(135deg, #065f46 0%, #059669 100%)",
+    icon: BookOpen,
+  },
+  {
+    id: 4,
+    tag: "Live Community",
+    title: "GarbaMitra Gujarat",
+    subtitle: "Trust-First Navratri Partner Discovery Across 5 Cities",
+    bg: "linear-gradient(135deg, #4c0519 0%, #9f1239 100%)",
+    icon: PartyPopper,
+  },
+  {
+    id: 5,
     tag: "Jaipur Studio",
     title: "CoziNexa Engineering",
-    subtitle: "Build • Innovate • Grow — Open 24 Hours",
+    subtitle: "Build • Innovate • Grow — Direct Founder Collaboration",
     bg: "linear-gradient(135deg, #0a1345 0%, #6c00ff 100%)",
     icon: Sparkles,
   },
   {
-    id: 4,
-    tag: "Performance",
-    title: "Sub-Second Web Speed",
-    subtitle: "Core Web Vitals & Technical SEO Baked In",
-    bg: "linear-gradient(135deg, #111827 0%, #146ef5 100%)",
-    icon: Zap,
-  },
-  {
-    id: 5,
-    tag: "Mobile Suite",
-    title: "Android & iOS Apps",
-    subtitle: "Smooth Cross-Platform Experiences",
-    bg: "linear-gradient(135deg, #312e81 0%, #7c3aed 100%)",
-    icon: Smartphone,
-  },
-  {
     id: 6,
     tag: "Custom Systems",
-    title: "Tailored CRM & ERP",
-    subtitle: "Automated Pipelines, Billing & Role Controls",
+    title: "Tailored CRM & E-Commerce",
+    subtitle: "Automated Pipelines, UPI / Stripe & Role Controls",
     bg: "linear-gradient(135deg, #1e293b 0%, #0ea5e9 100%)",
     icon: Code2,
   },

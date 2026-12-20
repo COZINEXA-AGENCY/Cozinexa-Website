@@ -96,7 +96,7 @@ export default function AboutPage() {
               From Concept to Live Launch — Without Agency Delays
             </h2>
             <p className="mt-5 text-[16px] leading-[1.85] text-[#696969]">
-              Whether launching a career-tech platform like SHADENZA, a hyperlocal real-estate marketplace like GharDilaDo, or a focused business website, we obsess over usability, loading speed, and real business outcomes.
+              Whether launching a hyperlocal rental marketplace like GharDilaDo, a career-tech platform like SHADENZA, a booking SaaS like Lib24, or a community platform like GarbaMitra, we obsess over usability, loading speed, and real business outcomes.
             </p>
 
             <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">

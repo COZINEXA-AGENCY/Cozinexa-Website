@@ -2,20 +2,21 @@ export const SITE_CONFIG = {
   name: "CoziNexa",
   tagline: "Build • Innovate • Grow",
   description:
-    "CoziNexa is a Jaipur-based digital engineering & web development agency crafting high-converting websites, mobile apps, and custom software systems.",
+    "CoziNexa is a Jaipur-based digital engineering & web development agency crafting live marketplaces, SaaS platforms, mobile apps, and custom software systems.",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://cozinexa.vercel.app",
   phoneDisplay: "+91 96369 73572",
   phoneRaw: "9636973572",
   whatsappUrl:
     "https://wa.me/919636973572?text=Hi%20CoziNexa%2C%20I%20would%20like%20to%20discuss%20a%20project.",
   email: "cozinexa@gmail.com",
   location: "Jaipur, Rajasthan, India",
-  workingHours: "Open 24 Hours",
+  workingHours: "24/7 WhatsApp & Studio Support",
   instagramUrl: "https://www.instagram.com/cozinexa.ai?hvrq=MXJtZ20wbTM0bXM0Zw==",
   logoPath: "/images/cozinexa-logo.jpg",
   metrics: {
-    clientsLabel: "50+ Happy Clients",
-    projectsDelivered: "45+",
-    yearsExperience: "3+",
+    clientsLabel: "Powering Live Platforms & Startups",
+    projectsDelivered: "4+ Live",
+    deliverySprint: "7–14 Days",
     supportLabel: "24/7 Support",
   },
   navLinks: [
@@ -47,8 +48,8 @@ export const SITE_CONFIG = {
     { label: "Android & iOS Apps", href: "/app-development" },
     { label: "CRM & ERP Portals", href: "/custom-software-development" },
     { label: "PropTech Platforms", href: "/project-grid" },
-    { label: "EdTech & Job Portals", href: "/project-grid" },
-    { label: "SaaS MVP Launch", href: "/services" },
+    { label: "EdTech & Career Portals", href: "/project-grid" },
+    { label: "Community & Matching Apps", href: "/project-grid" },
   ],
   serviceAreas: [
     "Jaipur",

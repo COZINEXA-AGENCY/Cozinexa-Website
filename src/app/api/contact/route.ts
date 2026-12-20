@@ -9,6 +9,7 @@ interface ContactPayload {
   email?: string;
   message?: string;
   consent?: boolean;
+  companyWebsite?: string;
 }
 
 /**
@@ -18,6 +19,15 @@ interface ContactPayload {
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as ContactPayload;
+
+    // Honeypot spam trap: silently succeed for bots without sending alerts
+    if (body.companyWebsite && body.companyWebsite.trim().length > 0) {
+      return NextResponse.json({
+        ok: true,
+        message: "Inquiry received by CoziNexa.",
+      });
+    }
+
     const name = body.name?.trim();
     const phone = body.phone?.trim();
     const service = body.service?.trim();

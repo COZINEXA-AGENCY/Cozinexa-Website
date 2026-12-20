@@ -28,6 +28,7 @@ export function ProjectInquiryForm({ variant = "blue" }: ProjectInquiryFormProps
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [consent, setConsent] = useState(true);
+  const [companyWebsite, setCompanyWebsite] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -63,6 +64,7 @@ export function ProjectInquiryForm({ variant = "blue" }: ProjectInquiryFormProps
           email,
           message,
           consent,
+          companyWebsite,
         }),
       });
 
@@ -134,6 +136,17 @@ export function ProjectInquiryForm({ variant = "blue" }: ProjectInquiryFormProps
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
+      {/* Honeypot field hidden from real users to catch automated spam bots */}
+      <input
+        type="text"
+        name="companyWebsite"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        value={companyWebsite}
+        onChange={(e) => setCompanyWebsite(e.target.value)}
+        className="hidden"
+      />
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor={`${uid}-name`} className={`mb-1 block text-[12px] font-bold uppercase tracking-wider ${isBlue ? "text-white/80" : "text-[#111111]/70"}`}>

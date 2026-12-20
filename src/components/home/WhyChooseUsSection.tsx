@@ -33,9 +33,9 @@ export function WhyChooseUsSection() {
 
               <SpotlightCard variant="light" className="rounded-2xl p-4" spotlightColor="rgba(108, 0, 255, 0.14)">
                 <div className="font-heading text-[24px] font-extrabold text-[#111111] sm:text-[26px]">
-                  {SITE_CONFIG.metrics.yearsExperience}
+                  {SITE_CONFIG.metrics.deliverySprint}
                 </div>
-                <div className="mt-0.5 text-[12px] font-semibold text-[#696969]">Years Crafting</div>
+                <div className="mt-0.5 text-[12px] font-semibold text-[#696969]">MVP Delivery</div>
               </SpotlightCard>
 
               <SpotlightCard variant="light" className="rounded-2xl p-4" spotlightColor="rgba(16, 185, 129, 0.16)">

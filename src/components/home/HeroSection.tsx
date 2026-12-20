@@ -9,40 +9,56 @@ import { SITE_CONFIG } from "@/data/site";
 
 const SHOWCASE_SLIDES = [
   {
-    id: "shadenza",
-    name: "SHADENZA",
-    tag: "Live Career-Tech SaaS",
-    url: "shadenza.com",
-    headline: "Verified Internships & Talent Portals",
-    accent: "#2563EB",
-    metrics: ["Next.js App Router", "Dual Portals", "Sub-1s Load"],
-  },
-  {
     id: "ghardilado",
     name: "GharDilaDo",
     tag: "Live PropTech Marketplace",
     url: "ghardilado.com",
-    headline: "Smart Rental Search & Free Listings",
+    liveHref: "https://ghardilado.com/",
+    screenshot: "/images/projects/ghardilado.png",
+    headline: "Smart Rental Discovery & Consulting Hub",
     accent: "#0D9488",
-    metrics: ["React + Supabase", "Multi-Filter Search", "i18n Ready"],
+    metrics: ["Multi-Filter Search", "Free Owner Posting", "Gandhinagar Hubs"],
   },
   {
-    id: "cozinexa-crm",
-    name: "CoziNexa Suite",
-    tag: "Custom Agency Systems",
-    url: "cozinexa.ai",
-    headline: "Web, Mobile Apps & Automated CRM",
-    accent: "#6C00FF",
-    metrics: ["24/7 Support", "UPI / Stripe", "SEO Ready"],
+    id: "shadenza",
+    name: "SHADENZA",
+    tag: "Live Career-Tech SaaS",
+    url: "shadenza.com",
+    liveHref: "https://www.shadenza.com/",
+    screenshot: "/images/projects/shadenza.png",
+    headline: "Verified Internships & Talent Portals",
+    accent: "#2563EB",
+    metrics: ["Next.js App Router", "Dual Portals", "Skill-First UX"],
+  },
+  {
+    id: "lib24",
+    name: "Lib24",
+    tag: "Live Study Space SaaS",
+    url: "lib24.netlify.app",
+    liveHref: "https://lib24.netlify.app/",
+    screenshot: "/images/projects/lib24.png",
+    headline: "Jaipur Study Libraries & Owner Dashboard",
+    accent: "#059669",
+    metrics: ["Live Seat Status", "WhatsApp Booking", "Owner SaaS Plans"],
+  },
+  {
+    id: "garbamitra",
+    name: "GarbaMitra",
+    tag: "Live Community Platform",
+    url: "garbamitra.in",
+    liveHref: "https://www.garbamitra.in/",
+    screenshot: "/images/projects/garbamitra.png",
+    headline: "Trust-First Navratri Partner Discovery",
+    accent: "#9F1239",
+    metrics: ["5 Gujarat Cities", "Anti-Scam Verified", "Multi-City Match"],
   },
 ];
 
 const CLIENT_AVATARS = [
-  { initials: "SH", bg: "#2563eb" },
   { initials: "GD", bg: "#0d9488" },
-  { initials: "AK", bg: "#6c00ff" },
-  { initials: "RS", bg: "#146ef5" },
-  { initials: "VJ", bg: "#10b981" },
+  { initials: "SH", bg: "#2563eb" },
+  { initials: "L24", bg: "#059669" },
+  { initials: "GM", bg: "#9f1239" },
   { initials: "CN", bg: "#0a1345" },
 ];
 
@@ -181,14 +197,34 @@ export function HeroSection() {
                 }}
               >
                 <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                  <div className="flex items-center gap-2 text-[12px] font-semibold text-white/80">
+                  <a
+                    href={current.liveHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 text-[12px] font-semibold text-white/80 hover:text-[#28f67a]"
+                  >
                     <Globe className="h-4 w-4 text-[#28f67a]" />
                     <span>{current.url}</span>
-                  </div>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
                   <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-white">
                     {current.tag}
                   </span>
                 </div>
+
+                {/* Live Screenshot Strip */}
+                <a
+                  href={current.liveHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 block overflow-hidden rounded-xl border border-white/15 bg-black/40"
+                >
+                  <img
+                    src={current.screenshot}
+                    alt={`${current.name} live platform preview`}
+                    className="h-36 w-full object-cover object-top transition-transform duration-500 hover:scale-105 sm:h-40"
+                  />
+                </a>
 
                 <div className="mt-5 grid grid-cols-12 items-center gap-4">
                   <div className="col-span-8">

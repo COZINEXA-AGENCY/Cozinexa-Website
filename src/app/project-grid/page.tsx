@@ -10,11 +10,12 @@ import { SwapButton } from "@/components/ui/SwapButton";
 const CATEGORIES = [
   "All",
   "Live Projects",
-  "Career-Tech SaaS",
   "PropTech Platform",
+  "Career-Tech SaaS",
+  "EdTech & SaaS",
+  "Community Platform",
   "Custom Software",
   "E-Commerce",
-  "Mobile & Web App",
 ];
 
 export default function ProjectGridPage() {
@@ -58,8 +59,8 @@ export default function ProjectGridPage() {
               designed to last.
             </span>
           </h1>
-          <p className="mx-auto mt-5 max-w-[600px] text-[17px] text-[#696969]">
-            Live production platforms like SHADENZA and GharDilaDo alongside CoziNexa solution blueprints ready to tailor for your business.
+          <p className="mx-auto mt-5 max-w-[640px] text-[17px] text-[#696969]">
+            Live production platforms—GharDilaDo, SHADENZA, Lib24, and GarbaMitra—alongside CoziNexa service blueprints ready to tailor for your business.
           </p>
 
           {/* Filter Pills */}

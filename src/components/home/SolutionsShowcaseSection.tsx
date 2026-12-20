@@ -15,14 +15,14 @@ import {
 import { BENTO_SOLUTIONS, PREBUILT_SOLUTIONS } from "@/data/services";
 
 const PARTNER_NAMES = [
-  "SHADENZA",
   "GharDilaDo",
-  "FinPulse",
-  "CartZen D2C",
-  "MediSync",
-  "EduSpark",
-  "FleetTrack",
-  "BrandLift",
+  "SHADENZA",
+  "Lib24",
+  "GarbaMitra",
+  "PropTech Platforms",
+  "Career-Tech SaaS",
+  "Booking Ecosystems",
+  "Community Portals",
 ];
 
 const ICON_MAP = {
@@ -53,7 +53,7 @@ export function SolutionsShowcaseSection() {
       {/* 2A: Trusted Logo Carousel */}
       <div className="container-1290 pb-14">
         <h3 className="text-center font-heading text-[24px] font-bold text-[#111111] sm:text-[30px]">
-          Trusted by Emerging Brands &amp; Digital Ventures
+          Live Platforms &amp; Digital Ecosystems Built by CoziNexa
         </h3>
 
         <div
