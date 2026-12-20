@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+:root {
+  --font-manrope: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+  --font-caveat: "Caveat", cursive;
+  --font-syne: "Syne", "Manrope", sans-serif;
+  --cn-primary: #146ef5;
+  --cn-primary-soft: #1d70e8;
+  --cn-brand-navy: #0a1345;
+  --cn-brand-violet: #6c00ff;
+  --cn-secondary: #28f67a;
+  --cn-lime: #d6f037;
+  --cn-lime-bright: #7bf109;
+  --cn-gold: #ffd043;
+  --cn-dark: #111111;
+  --cn-black: #000000;
+  --cn-saas-dark: #05050a;
+  --cn-light: #ffffff;
+  --cn-lighter: #f7f8fe;
+  --cn-prebuilt-bg: #f7faff;
+  --cn-review-bg: #fafafa;
+  --cn-heading: #111111;
+  --cn-body: #696969;
+  --cn-border: rgba(3, 27, 225, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: var(--cn-body);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.875;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6,
+.font-heading {
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+}
+
+.font-syne {
+  font-family: var(--font-syne), var(--font-manrope), sans-serif;
+}
+
+.font-signature {
+  font-family: var(--font-caveat), cursive;
+}
+
+.container-1290 {
+  width: 100%;
+  max-width: 1350px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+@media (max-width: 767px) {
+  .container-1290 {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+
+/* Curved top sheet overlap from reference architecture */
+.radius-shape-top {
+  position: relative;
+  z-index: 2;
+  margin-top: -100px;
+  border-radius: 100px 100px 0 0;
+}
+
+@media (max-width: 767px) {
+  .radius-shape-top {
+    margin-top: -64px;
+    border-radius: 48px 48px 0 0;
+  }
+}
+
+/* StarBorder perimeter animation */
+@keyframes star-movement-bottom {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-100%, 0%);
+    opacity: 0;
+  }
+}
+
+@keyframes star-movement-top {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(100%, 0%);
+    opacity: 0;
+  }
+}
+
+.animate-star-bottom {
+  animation: star-movement-bottom 5s linear infinite alternate;
+}
+
+.animate-star-top {
+  animation: star-movement-top 5s linear infinite alternate;
+}
+
+/* Continuous horizontal marquees */
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 36s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 36s linear infinite;
+}
+
+.animate-marquee-fast {
+  animation: marquee-left 22s linear infinite;
+}
+
+.pause-on-hover:hover .animate-marquee-left,
+.pause-on-hover:hover .animate-marquee-right,
+.pause-on-hover:hover .animate-marquee-fast {
+  animation-play-state: paused;
+}
+
+/* Rotating CircularText */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 18s linear infinite;
+}
+
+/* .theme-btn vertical data-hover swap */
+.cn-swap-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.25s ease;
+}
+
+.cn-swap-btn .cn-swap-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.cn-swap-btn .cn-swap-hover {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transform: translateY(60%);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.cn-swap-btn:hover .cn-swap-text {
+  transform: translateY(-60%);
+  opacity: 0;
+}
+
+.cn-swap-btn:hover .cn-swap-hover {
+  transform: translateY(0%);
+  opacity: 1;
+}
+
+/* Hide scrollbars for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* BubbleMenu individual pill hover colors */
+.cn-bubble-pill {
+  background-color: #ffffff;
+  color: #111111;
+  transform: rotate(var(--pill-rotate, 0deg)) scale(1);
+}
+
+.cn-bubble-pill:hover,
+.cn-bubble-pill:focus-visible {
+  background-color: var(--pill-hover-bg, #146ef5);
+  color: var(--pill-hover-text, #ffffff);
+  transform: rotate(0deg) scale(1.06);
+  transition-delay: 0ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-marquee-fast,
+  .animate-spin-slow,
+  .animate-star-bottom,
+  .animate-star-top {
+    animation: none !important;
+  }
+}
