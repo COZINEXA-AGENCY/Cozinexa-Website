@@ -14,7 +14,7 @@ export const SITE_CONFIG = {
   instagramUrl: "https://www.instagram.com/cozinexa.ai?hvrq=MXJtZ20wbTM0bXM0Zw==",
   logoPath: "/images/cozinexa-logo.jpg",
   metrics: {
-    clientsLabel: "Powering Live Platforms & Startups",
+    clientsLabel: "Built for Live Platforms & Growing Brands",
     projectsDelivered: "4+ Live",
     deliverySprint: "7–14 Days",
     supportLabel: "24/7 Support",

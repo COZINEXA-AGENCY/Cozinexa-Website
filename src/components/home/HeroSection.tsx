@@ -100,7 +100,7 @@ export function HeroSection() {
           {/* Left Column: Social Proof, Stack, StarBorder CTA, CircularText */}
           <div className="lg:col-span-6">
             <h2 className="font-heading text-[20px] font-bold text-white sm:text-[22px]">
-              {SITE_CONFIG.metrics.clientsLabel} &amp; Growing Brands
+              {SITE_CONFIG.metrics.clientsLabel}
             </h2>
 
             {/* Overlapping Avatars */}
