@@ -122,10 +122,20 @@ export default function WebsiteLandingPage() {
                 href={project.liveUrl ?? "/project-grid"}
                 target={project.liveUrl ? "_blank" : undefined}
                 rel={project.liveUrl ? "noopener noreferrer" : undefined}
-                className="group flex flex-col overflow-hidden rounded-[24px] border border-slate-200 bg-[#0b1021] text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-[#146ef5]/50"
+                style={
+                  {
+                    "--card-hover-bg": project.hoverGradient,
+                    "--card-hover-border": project.hoverBorder,
+                    "--card-hover-glow": project.hoverGlow,
+                  } as React.CSSProperties
+                }
+                className="cn-project-card group flex flex-col overflow-hidden rounded-[24px] border bg-[#0b1021] text-white shadow-lg"
               >
-                <ProjectPreviewGraphic project={project} />
-                <div className="p-6 sm:p-7">
+                <div aria-hidden="true" className="cn-project-card-bg" />
+                <div className="relative z-10">
+                  <ProjectPreviewGraphic project={project} />
+                </div>
+                <div className="relative z-10 p-6 sm:p-7">
                   <span
                     className="inline-block rounded-full px-3 py-1 text-[11px] font-bold uppercase"
                     style={{ backgroundColor: project.accentColor }}
@@ -135,7 +145,7 @@ export default function WebsiteLandingPage() {
                   <h3 className="mt-3 font-heading text-[22px] font-bold">
                     {project.title}
                   </h3>
-                  <p className="mt-1.5 text-[14px] leading-relaxed text-white/75 line-clamp-2">
+                  <p className="mt-1.5 text-[14px] leading-relaxed text-white/80 line-clamp-2">
                     {project.description}
                   </p>
                 </div>

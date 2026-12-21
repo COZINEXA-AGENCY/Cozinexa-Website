@@ -40,22 +40,23 @@ function clamp01(value: number): number {
 export function SolutionsShowcaseSection() {
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const bentoRef = useRef<HTMLDivElement | null>(null);
-  const [scrollProgress, setScrollProgress] = useState(1);
-  const [isDesktopMotion, setIsDesktopMotion] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [motionMode, setMotionMode] = useState<"full3d" | "mobile" | "off">("full3d");
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const updateLayoutMode = () => {
-      const desktop = window.innerWidth >= 1024 && !reducedMotion.matches;
-      setIsDesktopMotion(desktop);
-      if (!desktop) {
+      if (reducedMotion.matches) {
+        setMotionMode("off");
         setScrollProgress(1);
+        return;
       }
+      setMotionMode(window.innerWidth >= 768 ? "full3d" : "mobile");
     };
 
     const computeScrollProgress = () => {
-      if (window.innerWidth < 1024 || reducedMotion.matches) {
+      if (reducedMotion.matches) {
         setScrollProgress(1);
         return;
       }
@@ -64,9 +65,9 @@ export function SolutionsShowcaseSection() {
 
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight;
-      // 0 when section top enters near bottom of viewport (95%), 1 when it settles at ~28% from top
-      const startY = vh * 0.95;
-      const endY = vh * 0.28;
+      // 0 when the cards grid enters the bottom of viewport, 1 when it settles near upper viewport
+      const startY = vh * 0.98;
+      const endY = vh * 0.16;
       const raw = (startY - rect.top) / (startY - endY);
       setScrollProgress(clamp01(raw));
     };
@@ -110,39 +111,59 @@ export function SolutionsShowcaseSection() {
   const centerBento = BENTO_SOLUTIONS.filter((b) => b.colGroup === "center");
   const rightBento = BENTO_SOLUTIONS.filter((b) => b.colGroup === "right");
 
-  // Smooth cubic ease-out for 3D scroll unfold
-  const eased = 1 - Math.pow(1 - scrollProgress, 3);
-  const inv = isDesktopMotion ? 1 - eased : 0;
+  // Keep motion visibly responsive throughout the entire scroll window
+  const inv = motionMode === "off" ? 0 : Math.pow(1 - scrollProgress, 1.15);
+  const progress = 1 - inv;
+  const is3d = motionMode === "full3d";
 
-  const headingStyle: React.CSSProperties = isDesktopMotion
-    ? {
-        transform: `translate3d(0, ${-18 * inv}px, 0) scale(${0.95 + 0.05 * eased})`,
-        opacity: 0.45 + 0.55 * eased,
-      }
-    : {};
+  const headingStyle: React.CSSProperties =
+    motionMode === "off"
+      ? {}
+      : {
+          transform: `translate3d(0, ${28 * inv}px, 0) scale(${0.92 + 0.08 * progress})`,
+          opacity: 0.35 + 0.65 * progress,
+        };
 
-  const leftCardStyle = (index: number): React.CSSProperties =>
-    isDesktopMotion
-      ? {
-          transform: `perspective(1200px) translate3d(${(-38 - index * 10) * inv}px, ${(56 + index * 24) * inv}px, 0) rotateY(${20 * inv}deg) rotateZ(${(-6 - index * 2) * inv}deg) scale(${1 - 0.1 * inv})`,
-          opacity: 0.4 + 0.6 * eased,
-        }
-      : {};
+  const leftCardStyle = (index: number): React.CSSProperties => {
+    if (motionMode === "off") return {};
+    if (!is3d) {
+      return {
+        transform: `translate3d(0, ${(36 + index * 14) * inv}px, 0) scale(${1 - 0.06 * inv})`,
+        opacity: 0.4 + 0.6 * progress,
+      };
+    }
+    return {
+      transform: `perspective(1200px) translate3d(${(-58 - index * 14) * inv}px, ${(84 + index * 32) * inv}px, 0) rotateY(${28 * inv}deg) rotateZ(${(-9 - index * 2.5) * inv}deg) scale(${1 - 0.14 * inv})`,
+      opacity: 0.35 + 0.65 * progress,
+    };
+  };
 
-  const centerCardStyle: React.CSSProperties = isDesktopMotion
-    ? {
-        transform: `perspective(1200px) translate3d(0, ${40 * inv}px, 0) rotateY(${-54 * inv}deg) scale(${1 - 0.08 * inv})`,
-        opacity: 0.5 + 0.5 * eased,
-      }
-    : {};
+  const centerCardStyle: React.CSSProperties =
+    motionMode === "off"
+      ? {}
+      : !is3d
+        ? {
+            transform: `translate3d(0, ${40 * inv}px, 0) scale(${1 - 0.06 * inv})`,
+            opacity: 0.4 + 0.6 * progress,
+          }
+        : {
+            transform: `perspective(1200px) translate3d(0, ${60 * inv}px, 0) rotateY(${-68 * inv}deg) scale(${1 - 0.12 * inv})`,
+            opacity: 0.45 + 0.55 * progress,
+          };
 
-  const rightCardStyle = (index: number): React.CSSProperties =>
-    isDesktopMotion
-      ? {
-          transform: `perspective(1200px) translate3d(${(38 + index * 10) * inv}px, ${(56 + index * 24) * inv}px, 0) rotateY(${-20 * inv}deg) rotateZ(${(6 + index * 2) * inv}deg) scale(${1 - 0.1 * inv})`,
-          opacity: 0.4 + 0.6 * eased,
-        }
-      : {};
+  const rightCardStyle = (index: number): React.CSSProperties => {
+    if (motionMode === "off") return {};
+    if (!is3d) {
+      return {
+        transform: `translate3d(0, ${(36 + index * 14) * inv}px, 0) scale(${1 - 0.06 * inv})`,
+        opacity: 0.4 + 0.6 * progress,
+      };
+    }
+    return {
+      transform: `perspective(1200px) translate3d(${(58 + index * 14) * inv}px, ${(84 + index * 32) * inv}px, 0) rotateY(${-28 * inv}deg) rotateZ(${(9 + index * 2.5) * inv}deg) scale(${1 - 0.14 * inv})`,
+      opacity: 0.35 + 0.65 * progress,
+    };
+  };
 
   return (
     <section className="radius-shape-top bg-white pt-14 pb-20 sm:pt-16">
@@ -267,10 +288,10 @@ export function SolutionsShowcaseSection() {
       </div>
 
       {/* 2C: Expert Solutions Asymmetric Bento Grid with Scroll-Linked 3D Perspective Motion */}
-      <div ref={bentoRef} className="container-1290 overflow-x-clip pt-20 pb-6">
+      <div className="container-1290 overflow-x-clip pt-20 pb-6">
         <div
           style={headingStyle}
-          className="text-center transition-opacity duration-150 will-change-transform"
+          className="text-center will-change-transform"
         >
           <span className="inline-flex items-center rounded-full border border-[#031be1]/12 bg-[#f7f8fe] px-4 py-1 font-heading text-[12px] font-extrabold tracking-widest text-[#146ef5] uppercase">
             What We Do
@@ -280,7 +301,7 @@ export function SolutionsShowcaseSection() {
           </h2>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div ref={bentoRef} className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {/* Left Column (2 stacked) */}
           <div className="flex flex-col gap-6">
             {leftBento.map((card, idx) => {

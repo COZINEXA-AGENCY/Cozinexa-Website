@@ -7,6 +7,9 @@ export interface ProjectItem {
   liveUrl?: string;
   techStack: string[];
   accentColor: string;
+  hoverGradient: string;
+  hoverBorder: string;
+  hoverGlow: string;
   badgeText?: string;
   isLiveProject?: boolean;
   /** Optional screenshot image path; falls back to sleek generated UI preview card */
@@ -23,7 +26,10 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
       "Full-stack rental property discovery and consulting marketplace for Gandhinagar connecting Owners, Tenants, and Expert Consultants with multi-filter BHK/locality search, free owner listings, and locality hubs across Sargasan, Kudasan & GIFT City.",
     liveUrl: "https://ghardilado.com/",
     techStack: ["React", "Supabase", "Cloudinary", "Tailwind CSS"],
-    accentColor: "#0D9488",
+    accentColor: "#0891B2",
+    hoverGradient: "linear-gradient(155deg, #083344 0%, #0e7490 52%, #071921 100%)",
+    hoverBorder: "#22d3ee",
+    hoverGlow: "rgba(34, 211, 238, 0.34)",
     badgeText: "Live Platform",
     isLiveProject: true,
     image: "/images/projects/ghardilado.png",
@@ -38,6 +44,9 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     liveUrl: "https://www.shadenza.com/",
     techStack: ["Next.js", "React", "Tailwind CSS", "Vercel"],
     accentColor: "#2563EB",
+    hoverGradient: "linear-gradient(155deg, #172554 0%, #1d4ed8 52%, #0b1128 100%)",
+    hoverBorder: "#60a5fa",
+    hoverGlow: "rgba(59, 130, 246, 0.38)",
     badgeText: "Live Platform",
     isLiveProject: true,
     image: "/images/projects/shadenza.png",
@@ -51,7 +60,10 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
       "Two-sided study library ecosystem built for Jaipur students and library owners—featuring real-time seat availability, facility filters, one-tap WhatsApp seat booking, and an owner subscription & revenue dashboard.",
     liveUrl: "https://lib24.netlify.app/",
     techStack: ["React", "Tailwind CSS", "WhatsApp Flow", "Netlify"],
-    accentColor: "#059669",
+    accentColor: "#16A34A",
+    hoverGradient: "linear-gradient(155deg, #052e16 0%, #15803d 52%, #061b0e 100%)",
+    hoverBorder: "#4ade80",
+    hoverGlow: "rgba(74, 222, 128, 0.34)",
     badgeText: "Live Launch",
     isLiveProject: true,
     image: "/images/projects/lib24.png",
@@ -65,7 +77,10 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
       "Peer-to-peer Navratri Garba & Dandiya partner discovery platform across Ahmedabad, Vadodara, Surat, Rajkot & Gandhinagar—engineered with verified profile flows, anti-scam safeguards, and city-based matching.",
     liveUrl: "https://www.garbamitra.in/",
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Multi-City"],
-    accentColor: "#9F1239",
+    accentColor: "#BE123C",
+    hoverGradient: "linear-gradient(155deg, #4c0519 0%, #9f1239 52%, #1d070e 100%)",
+    hoverBorder: "#fb7185",
+    hoverGlow: "rgba(244, 63, 94, 0.36)",
     badgeText: "Live Platform",
     isLiveProject: true,
     image: "/images/projects/garbamitra.png",

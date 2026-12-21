@@ -228,6 +228,43 @@ h1, h2, h3, h4, h5, h6,
   transition-delay: 0ms !important;
 }
 
+/* Premium per-project hover glow & gradient card */
+.cn-project-card {
+  position: relative;
+  border-color: rgba(255, 255, 255, 0.12);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.4s ease;
+}
+
+.cn-project-card-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--card-hover-bg);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.cn-project-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--card-hover-border, #146ef5);
+  box-shadow: 0 24px 56px var(--card-hover-glow, rgba(20, 110, 245, 0.32));
+}
+
+.cn-project-card:hover .cn-project-card-bg {
+  opacity: 1;
+}
+
+.cn-project-card-cta {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.25s ease;
+}
+
+.cn-project-card:hover .cn-project-card-cta {
+  background-color: var(--card-hover-border, #28f67a);
+  border-color: var(--card-hover-border, #28f67a);
+  color: #070b14;
+  transform: translateX(2px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee-left,
   .animate-marquee-right,

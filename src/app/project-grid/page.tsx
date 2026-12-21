@@ -87,31 +87,48 @@ export default function ProjectGridPage() {
             {filtered.map((project) => (
               <article
                 key={project.id}
-                className="group relative flex flex-col overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:border-[#146ef5]/40 hover:shadow-[0_22px_48px_rgba(20,110,245,0.12)]"
+                style={
+                  {
+                    "--card-hover-bg": project.hoverGradient,
+                    "--card-hover-border": project.hoverBorder,
+                    "--card-hover-glow": project.hoverGlow,
+                  } as React.CSSProperties
+                }
+                className="cn-project-card group relative flex flex-col overflow-hidden rounded-[22px] border bg-[#0b1021] text-white shadow-lg"
               >
-                <div className="relative w-full overflow-hidden bg-[#0b1021]">
+                <div aria-hidden="true" className="cn-project-card-bg" />
+
+                <div className="relative z-10 w-full overflow-hidden">
                   <ProjectPreviewGraphic project={project} />
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between p-6">
+                <div className="relative z-10 flex flex-1 flex-col justify-between p-6 sm:p-7">
                   <div>
-                    <div className="text-[12px] font-bold tracking-wide text-[#146ef5] uppercase">
-                      {project.category}
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className="rounded-full px-3 py-0.5 text-[11px] font-bold tracking-wide text-white uppercase"
+                        style={{ backgroundColor: project.accentColor }}
+                      >
+                        {project.category}
+                      </span>
+                      <span className="text-[11px] font-semibold text-white/70">
+                        {project.badgeText}
+                      </span>
                     </div>
-                    <h2 className="mt-1.5 font-heading text-[20px] font-bold text-[#111111]">
+                    <h2 className="mt-3 font-heading text-[21px] font-bold text-white">
                       {project.title}
                     </h2>
-                    <p className="mt-2.5 text-[14px] leading-relaxed text-[#696969]">
+                    <p className="mt-2.5 text-[14px] leading-relaxed text-white/80">
                       {project.description}
                     </p>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
+                  <div className="mt-5 flex items-center justify-between border-t border-white/15 pt-4">
                     <div className="flex flex-wrap gap-1.5">
-                      {project.techStack.slice(0, 3).map((t) => (
+                      {project.techStack.slice(0, 4).map((t) => (
                         <span
                           key={t}
-                          className="rounded-md bg-[#f7f8fe] px-2 py-0.5 text-[11px] font-semibold text-[#111111]"
+                          className="rounded-md border border-white/10 bg-black/25 px-2.5 py-0.5 text-[11px] font-semibold text-white/90"
                         >
                           {t}
                         </span>
@@ -123,15 +140,15 @@ export default function ProjectGridPage() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-heading text-[13px] font-bold text-[#146ef5] hover:underline"
+                        className="cn-project-card-cta inline-flex items-center gap-1 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 font-heading text-[12px] font-bold text-white"
                       >
-                        <span>Visit</span>
-                        <ArrowUpRight className="h-4 w-4" />
+                        <span>Live Visit</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
                       </a>
                     ) : (
                       <a
                         href="/contact#quote-form"
-                        className="font-heading text-[13px] font-bold text-[#111111] hover:text-[#146ef5]"
+                        className="font-heading text-[13px] font-bold text-white hover:underline"
                       >
                         Build Similar →
                       </a>
