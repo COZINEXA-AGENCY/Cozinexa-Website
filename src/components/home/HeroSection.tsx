@@ -129,21 +129,30 @@ export function HeroSection() {
             {/* 4 Core Tech Logos */}
             <HeroTechLogos />
 
-            {/* CTA + Rotating Badge Row */}
-            <div className="mt-9 flex flex-wrap items-center gap-8 sm:gap-14">
-              <div className="flex flex-col gap-3">
-                <StarBorderButton href={SITE_CONFIG.whatsappUrl} target="_blank">
-                  <span>Book a Call</span>
-                </StarBorderButton>
-                <a
-                  href="#quote-form"
-                  className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-white/75 underline decoration-white/30 underline-offset-4 transition hover:text-[#28f67a]"
-                >
-                  Or request a free project quote below
-                </a>
+            {/* CTA + Rotating Badge Row (side-by-side on mobile, unchanged on sm+/desktop) */}
+            <div className="mt-8 sm:mt-9">
+              <div className="flex items-center justify-between gap-3 sm:justify-start sm:gap-14">
+                <div className="flex shrink-0 flex-col gap-3">
+                  <StarBorderButton href={SITE_CONFIG.whatsappUrl} target="_blank">
+                    <span>Book a Call</span>
+                  </StarBorderButton>
+                  <a
+                    href="#quote-form"
+                    className="hidden items-center gap-1.5 text-[14px] font-semibold text-white/75 underline decoration-white/30 underline-offset-4 transition hover:text-[#28f67a] sm:inline-flex"
+                  >
+                    Or request a free project quote below
+                  </a>
+                </div>
+
+                <CircularTextBadge className="shrink-0" />
               </div>
 
-              <CircularTextBadge />
+              <a
+                href="#quote-form"
+                className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-semibold text-white/75 underline decoration-white/30 underline-offset-4 transition hover:text-[#28f67a] sm:hidden"
+              >
+                Or request a free project quote below
+              </a>
             </div>
           </div>
 

@@ -17,7 +17,7 @@ export function CircularTextBadge({
 }: CircularTextBadgeProps) {
   return (
     <div
-      className={`relative flex h-[155px] w-[155px] sm:h-[180px] sm:w-[180px] items-center justify-center select-none ${className}`}
+      className={`relative flex h-[124px] w-[124px] min-[375px]:h-[142px] min-[375px]:w-[142px] sm:h-[180px] sm:w-[180px] items-center justify-center select-none ${className}`}
     >
       <svg
         viewBox="0 0 200 200"
