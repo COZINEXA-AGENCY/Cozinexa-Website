@@ -1,5 +1,6 @@
 import React from "react";
 import { ProjectInquiryForm } from "@/components/forms/ProjectInquiryForm";
+import { FoundersPortraitCard } from "@/components/ui/FoundersPortraitCard";
 import { SITE_CONFIG } from "@/data/site";
 
 export function ContactSplitSection() {
@@ -10,13 +11,10 @@ export function ContactSplitSection() {
     >
       <div className="container-1290">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Left Visual Panel: Unobstructed Founders Photo + Brand Card Below */}
+          {/* Left Visual Panel: Unified Co-Founders Portrait + Brand Card Below */}
           <div className="flex flex-col justify-between overflow-hidden rounded-[12px] border border-[#031be1]/12 bg-[#0a1345] p-4 shadow-2xl sm:p-5 lg:col-span-6">
-            {/* Top Status Pills (Above Image, Zero Overlap) */}
+            {/* Top Status Pills */}
             <div className="mb-3 flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-white px-3.5 py-1 font-heading text-[12px] font-extrabold text-[#0a1345] shadow">
-                Co-Founders • CoziNexa
-              </span>
               <span className="rounded-full bg-[#146ef5] px-3.5 py-1 font-heading text-[12px] font-bold text-white shadow">
                 {SITE_CONFIG.metrics.projectsDelivered} Projects Delivered
               </span>
@@ -28,14 +26,8 @@ export function ContactSplitSection() {
               </span>
             </div>
 
-            {/* Clean Full-View Founders Portrait */}
-            <div className="overflow-hidden rounded-[10px] border border-white/15 bg-[#eef2f8]">
-              <img
-                src="/images/founders.jpg"
-                alt="Arvind Singh Hada and Chandrabhan Singh Solanki — Co-Founders of CoziNexa"
-                className="block h-auto w-full object-contain"
-              />
-            </div>
+            {/* Unified Co-Founders Portrait Card */}
+            <FoundersPortraitCard roundedClass="rounded-[10px]" />
 
             {/* Bottom #146ef5 Brand Card (Cleanly Below Image) */}
             <div className="mt-4 flex flex-col justify-between rounded-[10px] bg-[#146ef5] p-5 text-white shadow-xl sm:flex-row sm:items-center sm:p-6">
