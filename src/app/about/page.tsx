@@ -76,16 +76,20 @@ export default function AboutPage() {
       <section className="py-20 sm:py-24">
         <div className="container-1290 grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <div className="group relative overflow-hidden rounded-2xl border border-[#031be1]/10 shadow-xl">
-              <img
-                src="/images/why-choose-team.jpg"
-                alt="CoziNexa Studio Team in Jaipur"
-                className="h-[340px] w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:h-[420px]"
-              />
-              <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between rounded-xl border border-white/25 bg-black/60 px-4 py-2.5 text-white backdrop-blur-md">
-                <span className="font-heading text-[13px] font-bold">CoziNexa Jaipur Workspace</span>
-                <span className="rounded-full bg-[#28f67a] px-2.5 py-0.5 text-[11px] font-extrabold text-[#111111]">
-                  Open 24 Hours
+            <div className="group overflow-hidden rounded-2xl border border-[#031be1]/12 bg-white shadow-xl">
+              <div className="overflow-hidden bg-[#eef2f8]">
+                <img
+                  src="/images/founders.jpg"
+                  alt="Arvind Singh Hada and Chandrabhan Singh Solanki — Co-Founders of CoziNexa"
+                  className="block h-auto w-full object-contain transition-transform duration-700 group-hover:scale-[1.02]"
+                />
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-[#111111] px-5 py-3.5 text-white">
+                <span className="font-heading text-[13px] font-bold">
+                  Co-Founders • CoziNexa
+                </span>
+                <span className="rounded-full bg-[#28f67a] px-3 py-0.5 text-[11px] font-extrabold text-[#111111]">
+                  {SITE_CONFIG.workingHours}
                 </span>
               </div>
             </div>
@@ -96,7 +100,7 @@ export default function AboutPage() {
               From Concept to Live Launch — Without Agency Delays
             </h2>
             <p className="mt-5 text-[16px] leading-[1.85] text-[#696969]">
-              Whether launching a hyperlocal rental marketplace like GharDilaDo, a career-tech platform like SHADENZA, a booking SaaS like Lib24, or a community platform like GarbaMitra, we obsess over usability, loading speed, and real business outcomes.
+              Co-founded by <strong className="font-semibold text-[#111111]">Arvind Singh Hada</strong> (Co-Founder — Agency Leadership &amp; Vision) and <strong className="font-semibold text-[#111111]">Chandrabhan Singh Solanki</strong> (Co-Founder — Technology &amp; Digital Solutions), CoziNexa builds high-impact platforms like GharDilaDo, SHADENZA, Lib24, and GarbaMitra with speed, clarity, and real business outcomes.
             </p>
 
             <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">

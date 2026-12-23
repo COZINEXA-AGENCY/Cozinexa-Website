@@ -62,6 +62,18 @@ const jsonLd = {
     addressRegion: "Rajasthan",
     addressCountry: "IN",
   },
+  founder: [
+    {
+      "@type": "Person",
+      name: "Arvind Singh Hada",
+      jobTitle: "Co-Founder",
+    },
+    {
+      "@type": "Person",
+      name: "Chandrabhan Singh Solanki",
+      jobTitle: "Co-Founder",
+    },
+  ],
   sameAs: [SITE_CONFIG.instagramUrl],
 };
 

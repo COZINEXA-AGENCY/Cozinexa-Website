@@ -20,7 +20,7 @@ export function WhyChooseUsSection() {
             <div className="my-6 h-px w-full bg-[#111111]/12" />
 
             <p className="text-[16px] leading-[1.875] text-[#696969]">
-              We don&apos;t just write code—we architect digital assets built to win customers. With direct founder-level collaboration from our Jaipur engineering studio, transparent milestone pricing, and 24-hour responsiveness, CoziNexa ships faster without agency bloat.
+              Led by Co-Founders <strong className="font-semibold text-[#111111]">Arvind Singh Hada</strong> and <strong className="font-semibold text-[#111111]">Chandrabhan Singh Solanki</strong>, we don&apos;t just write code—we architect digital assets built to win customers. With direct co-founder collaboration from our Jaipur studio, transparent pricing, and 24/7 WhatsApp support, CoziNexa ships faster without agency bloat.
             </p>
 
             <div className="mt-7 grid grid-cols-3 gap-3">
@@ -47,30 +47,29 @@ export function WhyChooseUsSection() {
             </div>
           </div>
 
-          {/* Right Rounded Studio Team Photo + Floating Workplace Badges */}
+          {/* Right Clean Framed Founders Portrait (Zero Overlapping Badges) */}
           <div className="lg:col-span-7">
-            <div className="group relative overflow-hidden rounded-[18px] border border-[#031be1]/12 shadow-2xl">
-              <img
-                src="/images/why-choose-team.jpg"
-                alt="CoziNexa Jaipur engineering and design team collaborating"
-                className="h-[320px] w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:h-[450px]"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"
-              />
-              <div className="absolute right-5 bottom-5 left-5 flex flex-wrap items-center justify-between gap-3">
-                <div className="rounded-xl border border-white/25 bg-black/55 px-4 py-2.5 text-white backdrop-blur-md">
-                  <div className="text-[11px] font-bold tracking-wider text-[#28f67a] uppercase">
-                    CoziNexa Studio • Jaipur
+            <div className="group overflow-hidden rounded-[20px] border border-[#031be1]/12 bg-[#f7f8fe] shadow-2xl">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#031be1]/10 bg-white px-5 py-3.5">
+                <div>
+                  <div className="text-[11px] font-bold tracking-wider text-[#146ef5] uppercase">
+                    Co-Founders • CoziNexa Jaipur
                   </div>
-                  <div className="font-heading text-[15px] font-bold">
-                    Collaborative Engineering &amp; Design Pod
+                  <div className="font-heading text-[14px] font-bold text-[#111111]">
+                    Direct Co-Founders Execution
                   </div>
                 </div>
-                <span className="rounded-full bg-white px-4 py-1.5 font-heading text-[12px] font-extrabold text-[#111111] shadow-lg">
+                <span className="rounded-full bg-[#111111] px-3.5 py-1 font-heading text-[11px] font-extrabold text-[#28f67a]">
                   Zero Outsourcing
                 </span>
+              </div>
+
+              <div className="overflow-hidden bg-[#eef2f8]">
+                <img
+                  src="/images/founders.jpg"
+                  alt="Arvind Singh Hada and Chandrabhan Singh Solanki — Co-Founders of CoziNexa"
+                  className="block h-auto w-full object-contain transition-transform duration-700 group-hover:scale-[1.02]"
+                />
               </div>
             </div>
           </div>

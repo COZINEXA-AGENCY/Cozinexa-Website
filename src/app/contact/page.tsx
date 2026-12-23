@@ -58,12 +58,20 @@ export default function ContactPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-white/10">
+            <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#eef2f8] shadow-2xl">
               <img
-                src="/images/why-choose-team.jpg"
-                alt="CoziNexa Studio"
-                className="h-[240px] w-full object-cover sm:h-[290px]"
+                src="/images/founders.jpg"
+                alt="Arvind Singh Hada and Chandrabhan Singh Solanki — Co-Founders of CoziNexa"
+                className="block h-auto w-full object-contain"
               />
+              <div className="flex items-center justify-between bg-[#0a1345] px-4 py-2.5 text-white">
+                <span className="font-heading text-[12px] font-bold">
+                  Co-Founders • CoziNexa
+                </span>
+                <span className="rounded-full bg-[#28f67a] px-2.5 py-0.5 text-[11px] font-extrabold text-[#111111]">
+                  Jaipur Studio
+                </span>
+              </div>
             </div>
           </div>
         </div>
