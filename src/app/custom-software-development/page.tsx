@@ -1,10 +1,12 @@
 import React from "react";
+import type { Metadata } from "next";
+import Link from "next/link";
 import { Database, Lock, BarChart3, Workflow, ArrowRight, CheckCircle2 } from "lucide-react";
 import { CompactMarqueeFooter } from "@/components/layout/CompactMarqueeFooter";
 import { SwapButton } from "@/components/ui/SwapButton";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Custom Software & CRM Development",
   description:
     "Tailored CRM, ERP, SaaS platforms, and automation systems engineered by CoziNexa.",
@@ -157,13 +159,13 @@ export default function CustomSoftwarePage() {
           </div>
 
           <div className="mt-16 text-center">
-            <a
+            <Link
               href="/project-grid"
               className="inline-flex items-center gap-2 font-heading text-[16px] font-bold text-[#28f67a] hover:underline"
             >
               <span>See Live Platforms Built by CoziNexa</span>
               <ArrowRight className="h-4 w-4" />
-            </a>
+            </Link>
           </div>
         </div>
       </section>
