@@ -5,6 +5,7 @@ import { ArrowUpRight, Sparkles, CheckCircle2, Smartphone, Globe } from "lucide-
 import { WebGLShaderCanvas } from "@/components/ui/WebGLShaderCanvas";
 import { StarBorderButton } from "@/components/ui/StarBorderButton";
 import { CircularTextBadge } from "@/components/ui/CircularTextBadge";
+import { HeroTechLogos } from "@/components/ui/TechStackLogos";
 import { SITE_CONFIG } from "@/data/site";
 
 const SHOWCASE_SLIDES = [
@@ -55,11 +56,12 @@ const SHOWCASE_SLIDES = [
 ];
 
 const CLIENT_AVATARS = [
-  { initials: "GD", bg: "#0d9488" },
-  { initials: "SH", bg: "#2563eb" },
-  { initials: "L24", bg: "#059669" },
-  { initials: "GM", bg: "#9f1239" },
-  { initials: "CN", bg: "#0a1345" },
+  { src: "/images/avatars/avatar-1.jpg", alt: "Client partner 1" },
+  { src: "/images/avatars/avatar-2.jpg", alt: "Client partner 2" },
+  { src: "/images/avatars/avatar-3.jpg", alt: "Client partner 3" },
+  { src: "/images/avatars/avatar-4.jpg", alt: "Client partner 4" },
+  { src: "/images/avatars/avatar-5.jpg", alt: "Client partner 5" },
+  { src: "/images/avatars/avatar-6.jpg", alt: "Client partner 6" },
 ];
 
 export function HeroSection() {
@@ -108,11 +110,14 @@ export function HeroSection() {
               <div className="flex -space-x-3">
                 {CLIENT_AVATARS.map((av) => (
                   <div
-                    key={av.initials}
-                    style={{ backgroundColor: av.bg }}
-                    className="flex h-[50px] w-[50px] items-center justify-center rounded-full border-2 border-white font-heading text-[14px] font-extrabold text-white shadow-md sm:h-[60px] sm:w-[60px]"
+                    key={av.src}
+                    className="relative h-[52px] w-[52px] overflow-hidden rounded-full border-2 border-white shadow-md sm:h-[62px] sm:w-[62px]"
                   >
-                    {av.initials}
+                    <img
+                      src={av.src}
+                      alt={av.alt}
+                      className="h-full w-full object-cover object-top"
+                    />
                   </div>
                 ))}
               </div>
@@ -121,35 +126,14 @@ export function HeroSection() {
               </p>
             </div>
 
-            {/* 4 Core Stack Pills */}
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              {[
-                { label: "Next.js", bg: "#111827" },
-                { label: "React", bg: "#0ea5e9" },
-                { label: "Mobile Apps", bg: "#6c00ff" },
-                { label: "Supabase", bg: "#10b981" },
-              ].map((tech) => (
-                <div
-                  key={tech.label}
-                  className="flex h-[48px] items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 backdrop-blur-sm"
-                >
-                  <span
-                    className="h-2.5 w-2.5 rounded-full"
-                    style={{ backgroundColor: tech.bg === "#111827" ? "#28f67a" : tech.bg }}
-                  />
-                  <span className="font-heading text-[13px] font-bold text-white">
-                    {tech.label}
-                  </span>
-                </div>
-              ))}
-            </div>
+            {/* 4 Core Tech Logos */}
+            <HeroTechLogos />
 
             {/* CTA + Rotating Badge Row */}
-            <div className="mt-9 flex flex-wrap items-center gap-6 sm:gap-10">
+            <div className="mt-9 flex flex-wrap items-center gap-8 sm:gap-14">
               <div className="flex flex-col gap-3">
                 <StarBorderButton href={SITE_CONFIG.whatsappUrl} target="_blank">
                   <span>Book a Call</span>
-                  <ArrowUpRight className="h-5 w-5 text-[#28f67a]" />
                 </StarBorderButton>
                 <a
                   href="#quote-form"

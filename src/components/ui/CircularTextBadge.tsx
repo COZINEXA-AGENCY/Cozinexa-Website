@@ -5,17 +5,19 @@ import React from "react";
 interface CircularTextBadgeProps {
   text?: string;
   centerLabel?: string;
+  showCenterBadge?: boolean;
   className?: string;
 }
 
 export function CircularTextBadge({
-  text = "CUSTOM WEB • MOBILE APPS • SOFTWARE • ",
+  text = "CUSTOM APP * SOFTWARE * SYSTEMS * ",
   centerLabel = "24/7",
+  showCenterBadge = false,
   className = "",
 }: CircularTextBadgeProps) {
   return (
     <div
-      className={`relative flex h-[170px] w-[170px] sm:h-[200px] sm:w-[200px] items-center justify-center select-none ${className}`}
+      className={`relative flex h-[175px] w-[175px] sm:h-[205px] sm:w-[205px] items-center justify-center select-none ${className}`}
     >
       <svg
         viewBox="0 0 200 200"
@@ -25,26 +27,28 @@ export function CircularTextBadge({
         <defs>
           <path
             id="cnCirclePath"
-            d="M 100, 100 m -74, 0 a 74,74 0 1,1 148,0 a 74,74 0 1,1 -148,0"
+            d="M 100, 100 m -68, 0 a 68,68 0 1,1 136,0 a 68,68 0 1,1 -136,0"
           />
         </defs>
         <text
           fill="currentColor"
-          className="font-heading text-[13.5px] font-extrabold tracking-[0.22em] uppercase"
+          className="font-heading text-[16.5px] font-black tracking-[0.17em] uppercase"
         >
           <textPath href="#cnCirclePath" startOffset="0%">
             {text}
           </textPath>
         </text>
       </svg>
-      <div className="absolute flex h-16 w-16 flex-col items-center justify-center rounded-full border border-white/20 bg-white/10 backdrop-blur-sm">
-        <span className="font-heading text-[15px] font-extrabold text-[#28f67a]">
-          {centerLabel}
-        </span>
-        <span className="text-[9px] font-semibold tracking-wider text-white/75 uppercase">
-          Open
-        </span>
-      </div>
+      {showCenterBadge && (
+        <div className="absolute flex h-16 w-16 flex-col items-center justify-center rounded-full border border-white/20 bg-white/10 backdrop-blur-sm">
+          <span className="font-heading text-[15px] font-extrabold text-[#28f67a]">
+            {centerLabel}
+          </span>
+          <span className="text-[9px] font-semibold tracking-wider text-white/75 uppercase">
+            Open
+          </span>
+        </div>
+      )}
     </div>
   );
 }
