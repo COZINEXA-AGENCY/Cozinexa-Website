@@ -107,11 +107,11 @@ export function HeroSection() {
 
             {/* Overlapping Avatars */}
             <div className="mt-4 flex flex-wrap items-center gap-4">
-              <div className="flex -space-x-3">
+              <div className="flex -space-x-2.5">
                 {CLIENT_AVATARS.map((av) => (
                   <div
                     key={av.src}
-                    className="relative h-[52px] w-[52px] overflow-hidden rounded-full border-2 border-white shadow-md sm:h-[62px] sm:w-[62px]"
+                    className="relative h-[44px] w-[44px] overflow-hidden rounded-full border-2 border-white shadow-md sm:h-[52px] sm:w-[52px]"
                   >
                     <img
                       src={av.src}

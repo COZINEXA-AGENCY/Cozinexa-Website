@@ -13,7 +13,7 @@ const HERO_TECH_LOGOS: TechLogoItem[] = [
     id: "wordpress",
     label: "WordPress",
     renderIcon: () => (
-      <svg viewBox="0 0 48 48" className="h-11 w-11 sm:h-12 sm:w-12" aria-hidden="true">
+      <svg viewBox="0 0 48 48" className="h-9 w-9 sm:h-10 sm:w-10" aria-hidden="true">
         <circle cx="24" cy="24" r="21" fill="none" stroke="#1E8CBE" strokeWidth="2.4" />
         <path
           fill="#1E8CBE"
@@ -26,7 +26,7 @@ const HERO_TECH_LOGOS: TechLogoItem[] = [
     id: "react",
     label: "React",
     renderIcon: () => (
-      <svg viewBox="0 0 48 48" className="h-11 w-11 sm:h-12 sm:w-12" aria-hidden="true">
+      <svg viewBox="0 0 48 48" className="h-9 w-9 sm:h-10 sm:w-10" aria-hidden="true">
         <circle cx="24" cy="24" r="3.6" fill="#00D8FF" />
         <g fill="none" stroke="#00D8FF" strokeWidth="2.2">
           <ellipse cx="24" cy="24" rx="19" ry="7.3" />
@@ -40,7 +40,7 @@ const HERO_TECH_LOGOS: TechLogoItem[] = [
     id: "html5",
     label: "HTML5",
     renderIcon: () => (
-      <svg viewBox="0 0 48 48" className="h-11 w-11 sm:h-12 sm:w-12" aria-hidden="true">
+      <svg viewBox="0 0 48 48" className="h-9 w-9 sm:h-10 sm:w-10" aria-hidden="true">
         <path fill="#E34F26" d="M8.5 5h31l-2.8 32L24 41.5 11.3 37z" />
         <path fill="#EF652A" d="M24 7.7v31l10.3-2.9L36.7 7.7z" />
         <path
@@ -58,7 +58,7 @@ const HERO_TECH_LOGOS: TechLogoItem[] = [
     id: "woocommerce",
     label: "WooCommerce",
     renderIcon: () => (
-      <svg viewBox="0 0 64 46" className="h-10 w-auto sm:h-11" aria-hidden="true">
+      <svg viewBox="0 0 64 46" className="h-8 w-auto sm:h-9" aria-hidden="true">
         <path
           fill="#7F54B3"
           d="M6 4h52a5 5 0 0 1 5 5v22a5 5 0 0 1-5 5H39.5L35 42.5a1 1 0 0 1-1.8-.6V36H6a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5Z"
@@ -99,7 +99,7 @@ const HERO_TECH_LOGOS: TechLogoItem[] = [
 
 export function HeroTechLogos() {
   return (
-    <div className="mt-8 flex flex-wrap items-center gap-6 sm:gap-8">
+    <div className="mt-7 flex flex-wrap items-center gap-5 sm:gap-7">
       {HERO_TECH_LOGOS.map((tech) => (
         <div
           key={tech.id}
