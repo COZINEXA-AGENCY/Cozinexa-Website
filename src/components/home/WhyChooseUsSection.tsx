@@ -47,16 +47,16 @@ export function WhyChooseUsSection() {
             </div>
           </div>
 
-          {/* Right Clean Framed Founders Portrait (Zero Overlapping Badges) */}
+          {/* Right Clean Framed Jaipur Studio Team Visual */}
           <div className="lg:col-span-7">
             <div className="group overflow-hidden rounded-[20px] border border-[#031be1]/12 bg-[#f7f8fe] shadow-2xl">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#031be1]/10 bg-white px-5 py-3.5">
                 <div>
                   <div className="text-[11px] font-bold tracking-wider text-[#146ef5] uppercase">
-                    Co-Founders • CoziNexa Jaipur
+                    CoziNexa Engineering Studio • Jaipur
                   </div>
                   <div className="font-heading text-[14px] font-bold text-[#111111]">
-                    Direct Co-Founders Execution
+                    In-House Design &amp; Full-Stack Execution
                   </div>
                 </div>
                 <span className="rounded-full bg-[#111111] px-3.5 py-1 font-heading text-[11px] font-extrabold text-[#28f67a]">
@@ -66,8 +66,8 @@ export function WhyChooseUsSection() {
 
               <div className="overflow-hidden bg-[#eef2f8]">
                 <img
-                  src="/images/founders.jpg"
-                  alt="Arvind Singh Hada and Chandrabhan Singh Solanki — Co-Founders of CoziNexa"
+                  src="/images/why-choose-team.jpg"
+                  alt="CoziNexa Jaipur engineering and UI/UX team collaborating on product architecture"
                   className="block h-auto w-full object-contain transition-transform duration-700 group-hover:scale-[1.02]"
                 />
               </div>
