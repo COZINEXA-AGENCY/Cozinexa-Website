@@ -3,7 +3,9 @@ import "./globals.css";
 import { SITE_CONFIG } from "@/data/site";
 import { BubbleMenu } from "@/components/layout/BubbleMenu";
 import { FloatingWidgets } from "@/components/layout/FloatingWidgets";
-import { META_PIXEL_ID, MetaPixelRouteTracker } from "@/components/analytics/MetaPixel";
+import { MetaPixelRouteTracker } from "@/components/analytics/MetaPixel";
+
+const META_PIXEL_ID = "1929844738012414";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
