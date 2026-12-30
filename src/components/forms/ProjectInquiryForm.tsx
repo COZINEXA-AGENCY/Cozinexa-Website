@@ -4,6 +4,7 @@ import React, { useId, useState } from "react";
 import { CheckCircle2, MessageCircle } from "lucide-react";
 import { BUDGET_OPTIONS_BY_SERVICE, SITE_CONFIG } from "@/data/site";
 import { SwapButton } from "@/components/ui/SwapButton";
+import { trackMetaEvent } from "@/components/analytics/MetaPixel";
 
 interface ProjectInquiryFormProps {
   variant?: "blue" | "light";
@@ -72,6 +73,7 @@ export function ProjectInquiryForm({ variant = "blue" }: ProjectInquiryFormProps
         throw new Error("Failed to submit inquiry");
       }
 
+      trackMetaEvent("Lead", { content_name: service, budget });
       setStatus("success");
     } catch {
       setStatus("error");
@@ -110,6 +112,7 @@ export function ProjectInquiryForm({ variant = "blue" }: ProjectInquiryFormProps
             href={whatsappPrefillUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackMetaEvent("Contact", { content_name: "WhatsApp Form Followup" })}
             className="inline-flex items-center gap-2 rounded-lg bg-[#25d366] px-5 py-3 font-heading text-[15px] font-bold text-white transition hover:brightness-95"
           >
             <MessageCircle className="h-4 w-4" />

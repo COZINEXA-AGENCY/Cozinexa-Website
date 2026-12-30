@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { MessageCircle, Sparkles, X, Send } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
+import { trackMetaEvent } from "@/components/analytics/MetaPixel";
 
 const PROMPTS = [
   "Want a quick quote?",
@@ -24,6 +25,7 @@ export function FloatingWidgets() {
 
   const handleQuickWhatsApp = (e: React.FormEvent) => {
     e.preventDefault();
+    trackMetaEvent("Contact", { content_name: "WhatsApp Quick Quote" });
     const text = quickMsg.trim() || "Hi CoziNexa, I want a quote for my project.";
     window.open(
       `https://wa.me/91${SITE_CONFIG.phoneRaw}?text=${encodeURIComponent(text)}`,
@@ -98,6 +100,7 @@ export function FloatingWidgets() {
           href={SITE_CONFIG.whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackMetaEvent("Contact", { content_name: "WhatsApp Floating FAB" })}
           aria-label="Chat on WhatsApp"
           className="flex h-[54px] w-[54px] items-center justify-center rounded-full bg-[#25d366] text-white shadow-[0_8px_24px_rgba(37,211,102,0.45)] transition-transform duration-200 hover:scale-110 sm:h-[60px] sm:w-[60px]"
         >
