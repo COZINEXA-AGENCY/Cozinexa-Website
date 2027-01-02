@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Check, Globe, Smartphone, Layers, ArrowRight } from "lucide-react";
 import { SERVICE_PILLARS } from "@/data/services";
@@ -6,10 +7,13 @@ import { CompactMarqueeFooter } from "@/components/layout/CompactMarqueeFooter";
 import { SwapButton } from "@/components/ui/SwapButton";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Services",
   description:
     "Explore CoziNexa's Website Development, Mobile App Development, and Custom Software & CRM engineering services.",
+  alternates: {
+    canonical: "/services",
+  },
 };
 
 const PILLAR_ICONS: Record<string, typeof Globe> = {

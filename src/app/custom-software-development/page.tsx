@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   title: "Custom Software & CRM Development",
   description:
     "Tailored CRM, ERP, SaaS platforms, and automation systems engineered by CoziNexa.",
+  alternates: {
+    canonical: "/custom-software-development",
+  },
 };
 
 const MODULES = [

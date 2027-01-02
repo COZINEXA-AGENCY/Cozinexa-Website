@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { MapPin, Mail, Phone, Clock, ShieldCheck, Zap, Headphones } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
@@ -7,10 +8,13 @@ import { CompactMarqueeFooter } from "@/components/layout/CompactMarqueeFooter";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { FoundersPortraitCard } from "@/components/ui/FoundersPortraitCard";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Contact Us",
   description:
     "Contact CoziNexa in Jaipur (Open 24 Hours) via Phone, WhatsApp (+91 96369 73572), or Email (cozinexa@gmail.com) for your next project.",
+  alternates: {
+    canonical: "/contact",
+  },
 };
 
 const CONTACT_ADVANTAGES = [

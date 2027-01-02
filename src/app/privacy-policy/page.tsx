@@ -1,9 +1,15 @@
 import React from "react";
+import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/data/site";
 import { CompactMarqueeFooter } from "@/components/layout/CompactMarqueeFooter";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Privacy Policy",
+  description:
+    "Read CoziNexa's Privacy Policy explaining how project inquiry, WhatsApp, email, and website contact details are collected and protected.",
+  alternates: {
+    canonical: "/privacy-policy",
+  },
 };
 
 export default function PrivacyPolicyPage() {

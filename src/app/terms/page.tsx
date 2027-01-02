@@ -1,9 +1,15 @@
 import React from "react";
+import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/data/site";
 import { CompactMarqueeFooter } from "@/components/layout/CompactMarqueeFooter";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Terms of Service",
+  description:
+    "Review CoziNexa's Terms of Service covering website, mobile app, and custom software project proposals, scope, and engagement guidelines.",
+  alternates: {
+    canonical: "/terms",
+  },
 };
 
 export default function TermsPage() {

@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import { CheckCircle2, Clock, MapPin, Sparkles, ShieldCheck, Users, Rocket } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 import { CompactMarqueeFooter } from "@/components/layout/CompactMarqueeFooter";
@@ -6,10 +7,13 @@ import { SwapButton } from "@/components/ui/SwapButton";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { FoundersPortraitCard } from "@/components/ui/FoundersPortraitCard";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "About CoziNexa",
   description:
     "Meet CoziNexa — Jaipur's 24-hour digital engineering agency helping startups and businesses Build, Innovate, and Grow.",
+  alternates: {
+    canonical: "/about",
+  },
 };
 
 const VALUES = [

@@ -1,4 +1,6 @@
 import React from "react";
+import type { Metadata } from "next";
+import Link from "next/link";
 import { Smartphone, Bell, ShieldCheck, CreditCard, CheckCircle2 } from "lucide-react";
 import { CompactMarqueeFooter } from "@/components/layout/CompactMarqueeFooter";
 import { SwapButton } from "@/components/ui/SwapButton";
@@ -6,10 +8,13 @@ import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { PREBUILT_SOLUTIONS } from "@/data/services";
 import { SITE_CONFIG } from "@/data/site";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "App Development",
   description:
     "Android and iOS mobile app development solutions by CoziNexa — built for speed and scale.",
+  alternates: {
+    canonical: "/app-development",
+  },
 };
 
 const APP_FEATURES = [
@@ -129,9 +134,9 @@ export default function AppDevelopmentPage() {
                       <CheckCircle2 className="h-4 w-4" />
                       {sol.timeline}
                     </span>
-                    <a href="/contact#quote-form" className="text-[#146ef5] hover:underline">
+                    <Link href="/contact#quote-form" className="text-[#146ef5] hover:underline">
                       Request Pricing →
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </SpotlightCard>
