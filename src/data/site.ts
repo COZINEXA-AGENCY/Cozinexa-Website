@@ -3,7 +3,7 @@ export const SITE_CONFIG = {
   tagline: "Build • Innovate • Grow",
   description:
     "CoziNexa is a Jaipur-based digital engineering & web development agency crafting live marketplaces, SaaS platforms, mobile apps, and custom software systems.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://cozinexa.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.cozinexa.com",
   phoneDisplay: "+91 96369 73572",
   phoneRaw: "9636973572",
   whatsappUrl:
