@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import { ArrowUpRight, Zap, Shield, Layers, TrendingUp } from "lucide-react";
 import { WebGLShaderCanvas } from "@/components/ui/WebGLShaderCanvas";
 import { StarBorderButton } from "@/components/ui/StarBorderButton";
@@ -11,10 +12,13 @@ import { MainFooter } from "@/components/layout/MainFooter";
 import { PORTFOLIO_PROJECTS } from "@/data/projects";
 import { SITE_CONFIG } from "@/data/site";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Website Development Agency",
   description:
     "CoziNexa builds conversion-driven websites and custom web platforms that close deals.",
+  alternates: {
+    canonical: "/website",
+  },
 };
 
 const WEB_ADVANTAGES = [

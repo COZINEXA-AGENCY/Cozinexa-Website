@@ -1,14 +1,19 @@
 import React from "react";
+import type { Metadata } from "next";
+import Link from "next/link";
 import { Globe, ShoppingCart, Code2, Layout, Smartphone, Search, ArrowRight } from "lucide-react";
 import { CompactMarqueeFooter } from "@/components/layout/CompactMarqueeFooter";
 import { SwapButton } from "@/components/ui/SwapButton";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { SITE_CONFIG } from "@/data/site";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Website Development Services",
   description:
     "Custom Next.js, React, E-Commerce, and SEO-ready website development services by CoziNexa.",
+  alternates: {
+    canonical: "/services/web-development",
+  },
 };
 
 const CAPABILITIES = [
@@ -90,13 +95,13 @@ export default function WebDevelopmentServicePage() {
               </ul>
 
               <div className="mt-7 flex flex-col gap-3">
-                <a
+                <Link
                   href="/contact#quote-form"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7c3aed] px-6 py-3.5 font-heading text-[15px] font-bold text-white transition hover:bg-[#6d28d9]"
                 >
                   <span>Start Your Project</span>
                   <ArrowRight className="h-4 w-4" />
-                </a>
+                </Link>
                 <a
                   href={SITE_CONFIG.whatsappUrl}
                   target="_blank"
