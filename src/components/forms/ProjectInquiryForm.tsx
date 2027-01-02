@@ -69,8 +69,25 @@ export function ProjectInquiryForm({ variant = "blue" }: ProjectInquiryFormProps
         }),
       });
 
-      if (!res.ok) {
-        throw new Error("Failed to submit inquiry");
+      const data = (await res.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+      } | null;
+
+      if (!res.ok || data?.ok === false) {
+        setStatus("error");
+        if (
+          res.status === 400 &&
+          typeof data?.error === "string" &&
+          data.error.trim()
+        ) {
+          setErrorMsg(data.error.trim());
+        } else {
+          setErrorMsg(
+            "Could not send automatically. You can also send directly via WhatsApp below."
+          );
+        }
+        return;
       }
 
       trackMetaEvent("Lead", { content_name: service, budget });
